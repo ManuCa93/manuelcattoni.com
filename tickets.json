@@ -24,14 +24,17 @@
           "league": "PL",
           "odds": 1.27,
           "pick": "1",
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "void": false
         }
       ],
       "odds": 1.651,
-      "profit": null,
+      "profit": 0.651,
       "recorded": "2026-12-18T15:05:57.324799+00:00",
-      "status": "open",
+      "status": "won",
       "strategy": "market"
     },
     {
@@ -69,14 +72,17 @@
           "league": "PL",
           "odds": 1.25,
           "pick": "1",
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "void": false
         }
       ],
       "odds": 1.25,
-      "profit": null,
+      "profit": 0.25,
       "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "open",
+      "status": "won",
       "strategy": "seasonal"
     },
     {
@@ -195,5 +201,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-19T14:29:07.228129+00:00"
+  "updated": "2026-12-19T17:38:53.541819+00:00"
 }
