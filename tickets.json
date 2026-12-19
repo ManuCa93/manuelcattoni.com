@@ -14,7 +14,8 @@
           "score": [
             1,
             5
-          ]
+          ],
+          "void": false
         },
         {
           "away": "Hull",
@@ -23,7 +24,8 @@
           "league": "PL",
           "odds": 1.27,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.651,
@@ -46,7 +48,8 @@
           "score": [
             1,
             5
-          ]
+          ],
+          "void": false
         }
       ],
       "odds": 1.29,
@@ -66,7 +69,8 @@
           "league": "PL",
           "odds": 1.25,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.25,
@@ -86,7 +90,8 @@
           "league": "PD",
           "odds": 1.14,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.14,
@@ -106,7 +111,8 @@
           "league": "SA",
           "odds": 2.25,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 2.25,
@@ -126,7 +132,8 @@
           "league": "PL",
           "odds": 1.33,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         },
         {
           "away": "Real Madrid",
@@ -135,7 +142,8 @@
           "league": "PD",
           "odds": 1.25,
           "pick": "2",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.6625,
@@ -155,7 +163,8 @@
           "league": "PD",
           "odds": 1.22,
           "pick": "2",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.22,
@@ -175,7 +184,8 @@
           "league": "PD",
           "odds": 1.91,
           "pick": "1",
-          "score": null
+          "score": null,
+          "void": false
         }
       ],
       "odds": 1.91,
@@ -185,5 +195,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-19T09:17:26.406802+00:00"
+  "updated": "2026-12-19T14:29:07.228129+00:00"
 }
