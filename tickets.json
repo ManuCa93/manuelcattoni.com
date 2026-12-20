@@ -120,14 +120,17 @@
           "league": "SA",
           "odds": 2.25,
           "pick": "1",
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "void": false
         }
       ],
       "odds": 2.25,
-      "profit": null,
+      "profit": -1,
       "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "open",
+      "status": "lost",
       "strategy": "seasonal"
     },
     {
@@ -204,5 +207,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-20T01:29:16.659927+00:00"
+  "updated": "2026-12-20T14:44:35.485998+00:00"
 }
