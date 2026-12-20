@@ -144,7 +144,10 @@
           "league": "PL",
           "odds": 1.33,
           "pick": "1",
-          "score": null,
+          "score": [
+            4,
+            0
+          ],
           "void": false
         },
         {
@@ -207,5 +210,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-20T14:44:35.485998+00:00"
+  "updated": "2026-12-20T17:46:59.766539+00:00"
 }
