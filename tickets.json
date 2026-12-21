@@ -205,16 +205,19 @@
           "league": "PD",
           "odds": 1.91,
           "pick": "1",
-          "score": null,
+          "score": [
+            2,
+            1
+          ],
           "void": false
         }
       ],
       "odds": 1.91,
-      "profit": null,
+      "profit": 0.9099999999999999,
       "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "open",
+      "status": "won",
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-21T21:41:32.560744+00:00"
+  "updated": "2026-12-21T22:44:40.571793+00:00"
 }
