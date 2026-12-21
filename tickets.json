@@ -157,14 +157,17 @@
           "league": "PD",
           "odds": 1.25,
           "pick": "2",
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "void": false
         }
       ],
       "odds": 1.6625,
-      "profit": null,
+      "profit": 0.6625000000000001,
       "recorded": "2026-12-18T15:05:57.324799+00:00",
-      "status": "open",
+      "status": "won",
       "strategy": "market"
     },
     {
@@ -178,14 +181,17 @@
           "league": "PD",
           "odds": 1.22,
           "pick": "2",
-          "score": null,
+          "score": [
+            0,
+            3
+          ],
           "void": false
         }
       ],
       "odds": 1.22,
-      "profit": null,
+      "profit": 0.21999999999999997,
       "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "open",
+      "status": "won",
       "strategy": "seasonal"
     },
     {
@@ -210,5 +216,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-20T21:37:54.872921+00:00"
+  "updated": "2026-12-21T01:35:36.665664+00:00"
 }
