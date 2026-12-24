@@ -7,7 +7,7 @@
   "marketAccuracy": null,
   "marketLoss": null,
   "matches": 0,
-  "pending": 0,
+  "pending": 10,
   "profit": 0,
   "roi": null,
   "wins": 0

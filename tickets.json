@@ -217,7 +217,70 @@
       "recorded": "2026-12-18T15:05:57+00:00",
       "status": "won",
       "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "7c21234b44486b6e158e",
+      "legs": [
+        {
+          "away": "Liverpool",
+          "home": "Hull",
+          "kickoff": "2026-12-26T17:30:00+00:00",
+          "league": "PL",
+          "odds": 1.57,
+          "pick": "2",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.57,
+      "profit": null,
+      "recorded": "2026-12-24T15:51:25+00:00",
+      "status": "open",
+      "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "55385f00ac11b03a8913",
+      "legs": [
+        {
+          "away": "Chelsea",
+          "home": "Coventry",
+          "kickoff": "2026-12-27T14:00:00+00:00",
+          "league": "PL",
+          "odds": 1.65,
+          "pick": "2",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.65,
+      "profit": null,
+      "recorded": "2026-12-24T15:51:25+00:00",
+      "status": "open",
+      "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "21373cb6fa5942ed2966",
+      "legs": [
+        {
+          "away": "Arsenal",
+          "home": "Crystal Palace",
+          "kickoff": "2026-12-27T19:00:00+00:00",
+          "league": "PL",
+          "odds": 1.44,
+          "pick": "2",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.44,
+      "profit": null,
+      "recorded": "2026-12-24T15:51:25+00:00",
+      "status": "open",
+      "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-24T02:56:40.271424+00:00"
+  "updated": "2026-12-24T15:51:27.327332+00:00"
 }
