@@ -1,0 +1,1 @@
+var e=`/assets/logo-BSc1nKJe.png`;export{e as t};

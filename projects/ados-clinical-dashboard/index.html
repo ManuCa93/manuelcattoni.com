@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The MC monogram is the site's mark: the browser tab, bookmarks, the home
+         screen and the favicon Google shows beside the result. Google wants a
+         square in multiples of 48px, hence the 192 PNG next to the SVG. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Light and dark follow the device; the bar colours match --bg in each. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="My Bachelor's thesis on autism-screening research. The video shows the offline dashboard built for clinicians; the project's site explains the whole research, from the sensorised toys to where it is heading."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/projects/ados-clinical-dashboard/" />
+    <title>ADOS Clinical Dashboard (Thesis) — Manuel Cattoni</title>
+
+    <!-- Link previews. The homepage uses the portrait (self-hosted, so Google
+         can crawl it); each project page gets its own card instead, swapped in
+         at build time by vite.config.js. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manuel Cattoni" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="ADOS Clinical Dashboard (Thesis) — Manuel Cattoni" />
+    <meta
+      property="og:description"
+      content="My Bachelor's thesis on autism-screening research. The video shows the offline dashboard built for clinicians; the project's site explains the whole research, from the sensorised toys to where it is heading."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/ados-clinical-dashboard.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ADOS Clinical Dashboard (Thesis)" />
+    <meta property="og:url" content="https://manuelcattoni.com/projects/ados-clinical-dashboard/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ADOS Clinical Dashboard (Thesis) — Manuel Cattoni" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/ados-clinical-dashboard.jpg" />
+
+    <!-- Tells search engines that this page IS a person, so a search for the
+         name can surface the site rather than just the repositories. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"ADOS Clinical Dashboard (Thesis)","description":"My Bachelor's thesis on autism-screening research. The video shows the offline dashboard built for clinicians; the project's site explains the whole research, from the sensorised toys to where it is heading.","url":"https://manuelcattoni.com/projects/ados-clinical-dashboard/","image":"https://manuelcattoni.com/og/ados-clinical-dashboard.jpg","author":{"@type":"Person","@id":"https://manuelcattoni.com/#person","name":"Manuel Cattoni","url":"https://manuelcattoni.com/"},"keywords":"Python, Dash/Plotly, Flask, Pandas, scikit-learn, Quill.js"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel Cattoni","item":"https://manuelcattoni.com/"},{"@type":"ListItem","position":2,"name":"ADOS Clinical Dashboard (Thesis)","item":"https://manuelcattoni.com/projects/ados-clinical-dashboard/"}]}]}</script>
+    <script type="module" crossorigin src="/assets/main-FtfXQ8Dy.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-OS5ULdsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/simple-icons-C3Nw1KEE.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-4Ycp8Mvo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>ADOS Clinical Dashboard (Thesis)</h1>
+      <p>My Bachelor's thesis on autism-screening research. The video shows the offline dashboard built for clinicians; the project's site explains the whole research, from the sensorised toys to where it is heading.</p>
+      <p>This dashboard runs entirely locally, with no outbound network calls: it's the presentation-facing layer of a much larger thesis pipeline built for GDPR Art. 9-sensitive health data of minors. The IMU signal processing, feature engineering, the sensor-only ADOS (Autism Diagnostic Observation Schedule) risk model (a RandomForest trained for the thesis's data-science analysis, evaluated out-of-fold) and the statistical analysis behind every number shown here all run upstream on the same machine. Clinician notes are summarized by a local, extractive text model that lifts sentences verbatim, never a cloud LLM, chosen after generative summaries were found to fabricate clinical claims. The thesis itself has already been completed and delivered; this dashboard is the part still being refined and polished.</p>
+      <ul><li>Synchronized Patient Detail: video playback linked bidirectionally to an interactive label timeline and the raw IMU signal plot; toy and camera angle are selected independently per session.</li><li>Sensor-Only Analysis (new): runs the sensor-only ADOS risk model on a child's motion data alone, benchmarked against the cohort and same-risk peers, with three overlaid movement timelines comparing automated detection to the human record.</li><li>Data-quality transparency (new): a saturated sensor, broken recording or low sample coverage surfaces an explicit warning next to the prediction, instead of a silently wrong number.</li><li>Clinician Notes with extractive AI summary (new): a rich-text editor (multiple notes/clinicians per patient, exportable to docx/pdf/txt) that summarizes notes by lifting sentences verbatim, after generative summaries were found to fabricate clinical claims.</li><li>Toy Analytics: cross-patient view of action counts, intentionality (child-initiated / accidental / educator-led) and action diversity per toy.</li><li>Cohort data-quality overview: surfaces per-child completeness directly (missing labels, unreadable data, sensor issues) rather than hiding it behind an aggregate.</li></ul>
+      <p>Tech stack: Python, Dash/Plotly, Flask, Pandas, scikit-learn, Quill.js</p>
+      <p>A project by <a href="/">Manuel Cattoni</a>.</p>
+    </noscript>
+    <!-- Cookieless analytics (no consent banner needed); dashboard at
+         manuca.goatcounter.com. Click events are sent from App.jsx. -->
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

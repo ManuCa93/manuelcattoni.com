@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/thesis/mark.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <title>AutoPlay DD · Play, read as a signal — a thesis on sensorised toys and autism screening</title>
+    <meta
+      name="description"
+      content="Bachelor's thesis in Data Science and AI at SUPSI: motion sensors inside toys, 26 toddlers and 59 hours of play, turned into behavioural timelines to support early autism screening."
+    />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/thesis/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AutoPlay DD" />
+    <meta property="og:title" content="AutoPlay DD · Play, read as a signal — a thesis on sensorised toys" />
+    <meta
+      property="og:description"
+      content="59 hours of play from 26 toddlers, recorded by sensors inside the toys, and what they can and cannot say about autism risk."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/thesis.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://manuelcattoni.com/thesis/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/thesis.jpg" />
+
+    <link rel="preload" href="/liftiq/adwaita-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/thesis-mss7_Sul.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/lenis-Cck8byaZ.js">
+    <link rel="stylesheet" crossorigin href="/assets/lenis-fOJvfYOR.css">
+    <link rel="stylesheet" crossorigin href="/assets/thesis-C2-9rRX6.css">
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="shell nav-inner">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="5" y="9" width="18" height="18" rx="4" fill="#0f2a6b" />
+            <rect x="11" y="4" width="16" height="16" rx="4" fill="#2456e6" opacity=".95" />
+            <circle cx="19" cy="12" r="2.6" fill="#fff" />
+          </svg>
+          <span data-i18n="nav.brand">AutoPlay <b>DD</b></span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#why" data-i18n="nav.why">The question</a>
+          <a href="#toys" data-i18n="nav.toys">The toys</a>
+          <a href="#data" data-i18n="nav.data">The data</a>
+          <a href="#method" data-i18n="nav.method">The method</a>
+          <a href="#results" data-i18n="nav.results">Results</a>
+          <a href="#vision" data-i18n="nav.vision">The aim</a>
+          <a href="#dashboard" data-i18n="nav.dashboard">Dashboard</a>
+        </nav>
+        <div class="lang-pick" id="lang-pick">
+          <button type="button" class="lang" id="lang" aria-haspopup="menu" aria-expanded="false" aria-label="Language">
+            <span id="lang-code">EN</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu">
+            <li><button type="button" role="menuitemradio" data-lang="en">English<span>EN</span></button></li>
+            <li><button type="button" role="menuitemradio" data-lang="it">Italiano<span>IT</span></button></li>
+            <li><button type="button" role="menuitemradio" data-lang="de">Deutsch<span>DE</span></button></li>
+            <li><button type="button" role="menuitemradio" data-lang="fr">Français<span>FR</span></button></li>
+          </ul>
+        </div>
+        <a class="nav-cta" href="/" data-i18n="nav.portfolio">Portfolio</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============================================================ hero -->
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal" data-i18n="hero.eyebrow">Bachelor thesis · Data Science &amp; AI · SUPSI</p>
+            <h1 class="reveal" data-i18n="hero.title">Play, read <em>as a signal.</em></h1>
+            <p class="lead reveal" data-i18n="hero.lead">
+              Motion sensors inside ordinary toys, 26 toddlers and 59 hours of play. The question: can the way a child
+              plays help clinicians screen for autism earlier, and more objectively?
+            </p>
+            <div class="hero-ctas reveal">
+              <a class="btn btn-solid" href="#data" data-i18n="hero.cta">See how it works</a>
+              <a class="btn btn-line" href="#results" data-i18n="hero.cta2">The results</a>
+            </div>
+          </div>
+
+          <figure class="toy-stage reveal" id="toy-stage">
+            <div class="toy-wrap" id="toy">
+              <div class="cube">
+                <span class="face f-front"><i class="chip"></i></span>
+                <span class="face f-back"></span>
+                <span class="face f-right"></span>
+                <span class="face f-left"></span>
+                <span class="face f-top"></span>
+                <span class="face f-bottom"></span>
+              </div>
+              <span class="toy-shadow"></span>
+            </div>
+            <canvas class="signal" id="hero-signal" aria-hidden="true"></canvas>
+            <figcaption class="toy-hint">
+              <span class="pulse-dot"></span>
+              <span class="hint-fine" data-i18n="hero.hint">Move the pointer near the toy to play with it</span>
+              <span class="hint-touch" data-i18n="hero.hintTouch">Drag across the toy to play with it</span>
+            </figcaption>
+            <div class="axes-legend" aria-hidden="true">
+              <span><i class="ax-x"></i>x</span><span><i class="ax-y"></i>y</span><span><i class="ax-z"></i>z</span>
+            </div>
+          </figure>
+        </div>
+
+        <div class="shell">
+          <dl class="stats" id="stats">
+            <div class="stat reveal">
+              <dt><span class="count" data-to="59">59</span> h</dt>
+              <dd data-i18n="stats.hours">of sensor data, a hundred readings a second</dd>
+            </div>
+            <div class="stat reveal">
+              <dt><span class="count" data-to="26">26</span></dt>
+              <dd data-i18n="stats.children">toddlers, every session also filmed from several angles</dd>
+            </div>
+            <div class="stat reveal">
+              <dt><span class="count" data-to="4800" data-plus="1">4,800</span>+</dt>
+              <dd data-i18n="stats.actions">actions labelled by hand, in 36 kinds of movement</dd>
+            </div>
+            <div class="stat reveal">
+              <dt><span class="count" data-to="0.78" data-digits="2">0.78</span></dt>
+              <dd data-i18n="stats.accuracy">balanced accuracy, low vs high ADOS-2 risk</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============================================================ why -->
+      <section class="section" id="why">
+        <div class="shell why-grid">
+          <div>
+            <p class="eyebrow reveal" data-i18n="why.eyebrow">The question</p>
+            <h2 class="reveal" data-i18n="why.title">Autism is assessed by watching. <em>Watching takes time.</em></h2>
+            <p class="body reveal" data-i18n="why.p1">
+              ADOS-2 is the reference standard: a trained clinician sets up structured play, watches closely and scores
+              what the child does. It works, but it needs specialists, time and judgement, and two observers do not
+              always see the same thing.
+            </p>
+            <p class="body reveal" data-i18n="why.p2">
+              The MeDiTech lab at SUPSI, with the EOC hospitals in Ticino, built a kit of toys with motion sensors inside.
+              The child just plays; the toys record every grasp, shake and roll. My thesis asks what those signals can,
+              and cannot, tell.
+            </p>
+          </div>
+          <aside class="note-card reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+            <h3 data-i18n="why.noteTitle">Support, not a diagnosis</h3>
+            <p data-i18n="why.note">
+              This is research. Nothing here diagnoses anyone: the aim is a tool that supports the clinician's eye,
+              never one that replaces it.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================================================ toys -->
+      <section class="section section-tint" id="toys">
+        <div class="shell toys-grid">
+          <div>
+            <p class="eyebrow reveal" data-i18n="toys.eyebrow">The toys</p>
+            <h2 class="reveal" data-i18n="toys.title">Nine sensors in every toy, <em>a hundred times a second.</em></h2>
+            <p class="body reveal" data-i18n="toys.p">
+              Each toy hides an inertial unit: an accelerometer, a gyroscope and a magnetometer, each on three axes.
+              Together they describe how the toy moves, turns and is held, a hundred times every second.
+            </p>
+            <div class="seg reveal" role="tablist" id="sensor-tabs">
+              <button type="button" role="tab" aria-selected="true" data-mode="acc" data-i18n="toys.acc">Acceleration</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="gyr" data-i18n="toys.gyr">Rotation</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="mag" data-i18n="toys.mag">Orientation</button>
+            </div>
+            <p class="small reveal" data-i18n="toys.modeNote" id="mode-note">
+              Acceleration: how hard the toy is pushed, shaken or dropped.
+            </p>
+          </div>
+          <figure class="scope reveal">
+            <div class="scope-head">
+              <span class="scope-title" data-i18n="toys.scope">Live signal · 100 Hz</span>
+              <span class="scope-phase" id="scope-phase">still</span>
+            </div>
+            <canvas id="scope" aria-hidden="true"></canvas>
+            <div class="scope-phases" id="scope-phases" aria-hidden="true"></div>
+            <figcaption class="small" data-i18n="toys.caption">Simulated signal: the toy is picked up, shaken, rolled and put down.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================ data -->
+      <section class="section" id="data">
+        <div class="shell">
+          <p class="eyebrow reveal" data-i18n="data.eyebrow">The data</p>
+          <h2 class="reveal" data-i18n="data.title">Before any model, <em>the detective work.</em></h2>
+          <div class="cards3">
+            <article class="card reveal">
+              <span class="card-n">01</span>
+              <h3 data-i18n="data.c1t">59 hours of play</h3>
+              <p data-i18n="data.c1">Sessions from 26 children, with the video from several cameras running alongside the sensors.</p>
+            </article>
+            <article class="card reveal">
+              <span class="card-n">02</span>
+              <h3 data-i18n="data.c2t">4,800+ actions labelled</h3>
+              <p data-i18n="data.c2">
+                Every stretch where a child does something with a toy, sorted into 36 kinds of movement and checked
+                against the video.
+              </p>
+            </article>
+            <article class="card reveal">
+              <span class="card-n">03</span>
+              <h3 data-i18n="data.c3t">A missing map, rebuilt</h3>
+              <p data-i18n="data.c3">
+                Which sensor sat in which toy had never been written down. I rebuilt the mapping from the signals
+                themselves, matching their movement to what the cameras showed.
+              </p>
+            </article>
+          </div>
+
+          <figure class="session reveal" id="session">
+            <div class="session-head">
+              <h3 data-i18n="data.sessionTitle">One session, as labels</h3>
+              <span class="small" data-i18n="data.sessionHint">Hover or tap a block</span>
+            </div>
+            <div class="session-body">
+              <div class="lanes" id="session-lanes" role="img" aria-label="Illustrative timeline of labelled actions in one play session"></div>
+              <div class="axis" id="session-axis" aria-hidden="true"></div>
+              <div class="session-tip" id="session-tip" role="status"></div>
+            </div>
+            <div class="legend" id="session-legend"></div>
+            <figcaption class="small" data-i18n="data.sessionCaption">Illustration: the toys are the kit's own; labels and timing are made up.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================ method -->
+      <section class="section section-tint" id="method">
+        <div class="shell">
+          <p class="eyebrow reveal" data-i18n="method.eyebrow">The method</p>
+          <h2 class="reveal" data-i18n="method.title">From movement to a <em>behavioural timeline.</em></h2>
+          <p class="body narrow reveal" data-i18n="method.p">
+            Raw signals are too fine and too noisy to compare from one child to the next. So each session becomes a
+            timeline: a fine grid of moments that records, one after the other, which toy is moving and how.
+            Comparing timelines means comparing how children play.
+          </p>
+
+          <figure class="flow reveal" id="flow">
+            <svg id="flow-svg" viewBox="0 0 960 300" role="img" aria-label="A signal turned into a grid of moments and then into a coloured timeline">
+              <g id="flow-signal"></g>
+              <g id="flow-grid"></g>
+              <g id="flow-strip"></g>
+              <line id="flow-scan" x1="0" y1="20" x2="0" y2="280" />
+            </svg>
+            <ol class="flow-steps">
+              <li><b>01</b> <span data-i18n="method.s1">Signal: what the sensors measure</span></li>
+              <li><b>02</b> <span data-i18n="method.s2">Moments: the session cut into a fine grid</span></li>
+              <li><b>03</b> <span data-i18n="method.s3">Timeline: which toy, which kind of movement</span></li>
+            </ol>
+          </figure>
+
+          <div class="loso-grid">
+            <div>
+              <h3 class="h3 reveal" data-i18n="method.losoTitle">Never tested on a child it has already seen.</h3>
+              <p class="body reveal" data-i18n="method.loso">
+                In nested leave-one-subject-out validation each child is set aside in turn: the model is built and tuned
+                on everyone else, then tested on that one child. It is slow, but it is the honest answer to the only
+                question that matters: will it work on a new child?
+              </p>
+            </div>
+            <figure class="loso reveal" id="loso">
+              <div class="loso-dots" id="loso-dots" aria-hidden="true"></div>
+              <figcaption class="loso-legend">
+                <span><i class="lg-train"></i><span data-i18n="method.train">trains the model</span></span>
+                <span><i class="lg-test"></i><span data-i18n="method.test">tested, never seen before</span></span>
+                <span class="loso-count" id="loso-count"></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ results -->
+      <section class="section" id="results">
+        <div class="shell">
+          <p class="eyebrow reveal" data-i18n="results.eyebrow">The results</p>
+          <h2 class="reveal" data-i18n="results.title">Promising, <em>and honest about it.</em></h2>
+          <div class="results-grid">
+            <article class="big reveal">
+              <p class="big-n"><span class="count" data-to="0.78" data-digits="2">0.78</span></p>
+              <p data-i18n="results.r1">balanced accuracy separating low from high ADOS-2 risk, from the movement timelines alone.</p>
+            </article>
+            <article class="big reveal">
+              <p class="big-n"><span class="count" data-to="4">4</span>×</p>
+              <p data-i18n="results.r2">better than chance at recognising actions, on children the model had never seen.</p>
+            </article>
+          </div>
+
+          <div class="trap">
+            <div>
+              <h3 class="h3 reveal" data-i18n="results.trapTitle">The trap I measured</h3>
+              <p class="body reveal" data-i18n="results.trap">
+                Cut sessions into short windows and shuffle them, and the same child lands in training and in testing.
+                The model learns to recognise the child, not the action, and the score shoots up. Keep each child on
+                one side and it comes back down to earth.
+              </p>
+            </div>
+            <figure class="bars reveal" id="bars">
+              <div class="bar-row">
+                <span class="bar-label" data-i18n="results.leaky">Windows shuffled</span>
+                <span class="bar"><i class="bar-fill bar-bad" style="--v: 0.92"></i></span>
+                <span class="bar-v">F1 <b class="count" data-to="0.92" data-digits="2">0.92</b></span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label" data-i18n="results.honest">Children kept apart</span>
+                <span class="bar"><i class="bar-fill bar-good" style="--v: 0.34"></i></span>
+                <span class="bar-v">F1 <b class="count" data-to="0.34" data-digits="2">0.34</b></span>
+              </div>
+              <figcaption class="small" data-i18n="results.trapCaption">Same data, same model. Only the split changes.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ vision -->
+      <section class="section section-tint" id="vision">
+        <div class="shell">
+          <p class="eyebrow reveal" data-i18n="vision.eyebrow">Where it is heading</p>
+          <h2 class="reveal" data-i18n="vision.title">Play at home, <em>read at the hospital.</em></h2>
+          <p class="body narrow reveal" data-i18n="vision.p">
+            Today, reaching an assessment can take many separate visits, each with its own wait. The ideal this
+            research works towards is simpler: the family takes the kit home, the child plays as on any other day, and
+            the toys record. The data reaches the hospital already turned into timelines, so clinicians can analyse it
+            much faster and meet the child with the picture already in hand, instead of starting over at every visit.
+          </p>
+          <ol class="journey reveal" id="journey">
+            <li class="stop">
+              <span class="stop-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /><rect x="10" y="14" width="4" height="6" /></svg>
+              </span>
+              <h3 data-i18n="vision.s1t">At home</h3>
+              <p data-i18n="vision.s1">The child plays with the kit in a familiar place, as often as needed, with no clinician in the room.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 3 10 3-8 2 3h5" /></svg>
+              </span>
+              <h3 data-i18n="vision.s2t">On the way</h3>
+              <p data-i18n="vision.s2">The recordings turn into behavioural timelines on their own, and stretches of bad data are flagged.</p>
+            </li>
+            <li class="stop">
+              <span class="stop-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M12 8v8M8 12h8" /></svg>
+              </span>
+              <h3 data-i18n="vision.s3t">At the hospital</h3>
+              <p data-i18n="vision.s3">The clinician reviews everything on one dashboard and spends the visit on what really needs a person.</p>
+            </li>
+            <span class="journey-line" aria-hidden="true"><i></i></span>
+          </ol>
+          <p class="small reveal" data-i18n="vision.note">This is the goal, not what the system does today: the thesis tests its first building blocks.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ dashboard -->
+      <section class="section" id="dashboard">
+        <div class="shell">
+          <p class="eyebrow reveal" data-i18n="dash.eyebrow">The dashboard</p>
+          <h2 class="reveal" data-i18n="dash.title">Everything on one timeline, <em>without leaving the machine.</em></h2>
+          <p class="body narrow reveal" data-i18n="dash.p">
+            The research ends in a tool clinicians can use: a dashboard that puts a session's videos, sensor signals
+            and labels on one synchronised timeline. It runs fully offline, because this is health data about children.
+          </p>
+          <p class="body narrow reveal video-note" data-i18n="dash.p2">
+            The video on the portfolio card shows this dashboard with real data, blurred. Below is a synthetic version you
+            can watch play.
+          </p>
+
+          <figure class="app reveal" id="app">
+            <div class="app-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="app-title" data-i18n="dash.window">Session review · synthetic example</span>
+              <span class="app-chip"><i></i><span data-i18n="dash.offline">Offline</span></span>
+            </div>
+            <div class="app-body">
+              <div class="app-video">
+                <svg id="room" viewBox="0 0 320 200" aria-hidden="true">
+                  <rect width="320" height="200" fill="#eef3fb" />
+                  <rect y="128" width="320" height="72" fill="#dfe7f4" />
+                  <ellipse cx="160" cy="160" rx="120" ry="26" fill="#cbd8ee" />
+                  <rect x="40" y="38" width="64" height="52" rx="4" fill="#fff" opacity=".55" />
+                  <rect x="230" y="30" width="44" height="98" rx="3" fill="#b9c8e2" />
+                  <g class="kid-fig" transform="translate(150 104)">
+                    <ellipse cx="0" cy="42" rx="30" ry="12" fill="#9fb3d6" opacity=".5" />
+                    <rect x="-20" y="4" width="40" height="40" rx="16" fill="#2456e6" />
+                    <circle cx="0" cy="-12" r="15" fill="#f3c6a3" />
+                    <path d="M-15 -16a15 15 0 0 1 30 0c-6-6-24-6-30 0z" fill="#6b4a33" />
+                  </g>
+                  <g id="room-toy"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#ff5a3c" /><circle r="3.5" fill="#fff" /></g>
+                  <g id="room-ball"><circle r="11" fill="#3f6df6" /><path d="M-11 0a11 11 0 0 0 22 0z" fill="#f2a516" /><circle r="11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" /></g>
+                </svg>
+                <div class="video-meta"><span class="rec"></span><span data-i18n="dash.cam">Camera 2</span><span class="tc" id="tc">00:00.0</span></div>
+              </div>
+              <div class="app-notes">
+                <h4 data-i18n="dash.notes">Clinician notes</h4>
+                <ol class="notes">
+                  <li data-i18n="dash.n1">Engages quickly with the blocks and the ball.</li>
+                  <li class="pick" data-i18n="dash.n2">Shakes the block repeatedly, about ten times in a row.</li>
+                  <li data-i18n="dash.n3">Looks up at the adult when the ball rolls away.</li>
+                  <li class="pick" data-i18n="dash.n4">Hands the ball back when asked, on the second request.</li>
+                </ol>
+                <p class="summary"><b data-i18n="dash.sumLabel">Summary</b> <span data-i18n="dash.sum">two sentences picked word for word, nothing added.</span></p>
+              </div>
+              <div class="app-time" id="app-time">
+                <div class="lane"><span class="lane-name" data-i18n="dash.l1">Labels</span><div class="lane-track" id="lane-labels"></div></div>
+                <div class="lane"><span class="lane-name" data-i18n="dash.l2">Detected</span><div class="lane-track" id="lane-detected"></div></div>
+                <div class="lane lane-signal"><span class="lane-name" data-i18n="dash.l3">Sensor</span><canvas id="app-signal"></canvas></div>
+                <span class="playhead" id="playhead"></span>
+              </div>
+            </div>
+          </figure>
+
+          <ul class="features">
+            <li class="reveal">
+              <h3 data-i18n="dash.f1t">Synchronised review</h3>
+              <p data-i18n="dash.f1">Click a moment on the timeline and the video and the signals jump there; play the video and the timeline follows.</p>
+            </li>
+            <li class="reveal">
+              <h3 data-i18n="dash.f2t">Risk from the sensors alone</h3>
+              <p data-i18n="dash.f2">The sensor-only model's estimate for a child, set against the whole cohort and against children with a similar risk.</p>
+            </li>
+            <li class="reveal">
+              <h3 data-i18n="dash.f3t">Honest about bad data</h3>
+              <p data-i18n="dash.f3">A saturated sensor or a broken recording shows a clear warning next to the number, instead of a quietly wrong result.</p>
+            </li>
+            <li class="reveal">
+              <h3 data-i18n="dash.f4t">Summaries that invent nothing</h3>
+              <p data-i18n="dash.f4">
+                Clinicians' notes are summarised by a local model that only picks existing sentences. Generative summaries
+                were tested and dropped: they made up clinical details.
+              </p>
+            </li>
+          </ul>
+
+          <p class="privacy reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+            <span data-i18n="dash.privacy">No outbound connections · GDPR Art. 9 health data · every image on this page is drawn, not recorded</span>
+          </p>
+
+          <ul class="stack reveal" aria-label="Tools">
+            <li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>MiniRocket</li><li>Dash</li><li>Plotly</li><li>Flask</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ outro -->
+      <section class="section outro" id="about">
+        <div class="shell outro-inner">
+          <p class="eyebrow reveal" data-i18n="outro.eyebrow">The thesis</p>
+          <h2 class="reveal" data-i18n="outro.title">A thesis by <em>Manuel Cattoni</em></h2>
+          <p class="body reveal" data-i18n="outro.p">
+            Bachelor's thesis in Data Science and Artificial Intelligence at SUPSI (2026), at the MeDiTech lab in
+            collaboration with EOC, supervised by Prof. Francesca Dalia Faraci. It builds on the AutoPlay toy kit.
+          </p>
+          <div class="hero-ctas reveal">
+            <a class="btn btn-solid" href="/" data-i18n="outro.back">Back to the portfolio</a>
+            <a class="btn btn-line" href="https://ieeexplore.ieee.org/document/8438636" target="_blank" rel="noopener" data-i18n="outro.paper">The AutoPlay paper</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a class="to-top" id="to-top" href="#top" aria-label="Back to top" data-i18n-label="toTop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+    </a>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span>© <span id="year">2026</span> Manuel Cattoni</span>
+        <span data-i18n="footer.note">Research prototype, not a medical device.</span>
+      </div>
+    </footer>
+
+  </body>
+</html>

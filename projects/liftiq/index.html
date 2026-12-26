@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The MC monogram is the site's mark: the browser tab, bookmarks, the home
+         screen and the favicon Google shows beside the result. Google wants a
+         square in multiples of 48px, hence the 192 PNG next to the SVG. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Light and dark follow the device; the bar colours match --bg in each. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="A startup I'm building with a teammate in SUPSI's Startup Garage: a platform where the training program adapts itself to how the athlete really performed, with AI video analysis of the lift on the roadmap. The mobile app is the first piece."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/projects/liftiq/" />
+    <title>LiftIQ: AI Coaching Startup for Strength Athletes — Manuel Cattoni</title>
+
+    <!-- Link previews. The homepage uses the portrait (self-hosted, so Google
+         can crawl it); each project page gets its own card instead, swapped in
+         at build time by vite.config.js. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manuel Cattoni" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="LiftIQ: AI Coaching Startup for Strength Athletes — Manuel Cattoni" />
+    <meta
+      property="og:description"
+      content="A startup I'm building with a teammate in SUPSI's Startup Garage: a platform where the training program adapts itself to how the athlete really performed, with AI video analysis of the lift on the roadmap. The mobile app is the first piece."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/liftiq.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LiftIQ: AI Coaching Startup for Strength Athletes" />
+    <meta property="og:url" content="https://manuelcattoni.com/projects/liftiq/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LiftIQ: AI Coaching Startup for Strength Athletes — Manuel Cattoni" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/liftiq.jpg" />
+
+    <!-- Tells search engines that this page IS a person, so a search for the
+         name can surface the site rather than just the repositories. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"LiftIQ: AI Coaching Startup for Strength Athletes","description":"A startup I'm building with a teammate in SUPSI's Startup Garage: a platform where the training program adapts itself to how the athlete really performed, with AI video analysis of the lift on the roadmap. The mobile app is the first piece.","url":"https://manuelcattoni.com/projects/liftiq/","image":"https://manuelcattoni.com/og/liftiq.jpg","author":{"@type":"Person","@id":"https://manuelcattoni.com/#person","name":"Manuel Cattoni","url":"https://manuelcattoni.com/"},"keywords":"Flutter, Dart | Python, adaptive programming engine, pose estimation and barbell tracking (MediaPipe, planned) | Supabase/PostgreSQL | Android, iOS, Web"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel Cattoni","item":"https://manuelcattoni.com/"},{"@type":"ListItem","position":2,"name":"LiftIQ: AI Coaching Startup for Strength Athletes","item":"https://manuelcattoni.com/projects/liftiq/"}]}]}</script>
+    <script type="module" crossorigin src="/assets/main-FtfXQ8Dy.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-OS5ULdsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/simple-icons-C3Nw1KEE.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-4Ycp8Mvo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>LiftIQ: AI Coaching Startup for Strength Athletes</h1>
+      <p>A startup I'm building with a teammate in SUPSI's Startup Garage: a platform where the training program adapts itself to how the athlete really performed, with AI video analysis of the lift on the roadmap. The mobile app is the first piece.</p>
+      <p>LiftIQ starts from powerlifting (squat, bench press, deadlift) and aims at the whole strength-training world. It is two modules. Smart Training Plan: the coach writes the mesocycle (sets, reps, loads as kg or % of 1RM, RPE and RIR targets), the athlete logs every set from the phone together with effort and any discomfort, and the system rewrites next week's program from that data: more load when the sets went easier than planned, less volume, a different exercise or a deload when RPE runs high or something hurts. AI Video Analysis: the athlete films a lift and gets back barbell path and speed, the sticking point, and joint angles from pose estimation (knee collapse, torso angle, squat depth, left/right asymmetries), fed straight into the program as notes for the coach and corrective work; the kind of eye that normally needs an expert in the gym. A first web MVP (React, Supabase) already proved the data model, estimated 1RM and the Excel import coaches use today; the product is now being rebuilt mobile-first in Flutter, with the Python backend and the AI modules next. Planned model: free for athletes, a monthly subscription for coaches.</p>
+      <ul><li>Adaptive programs (in development): from each athlete's logged sets, RPE, RIR and reported discomfort, the next week's load, volume and exercises are adjusted automatically, with a deload when the data asks for one.</li><li>AI video analysis (on the roadmap): barbell tracking for bar path, speed and sticking point, and pose estimation for joint angles, depth and left/right asymmetries, turned into technique notes for the coach and corrective exercises.</li><li>Mobile app, live today: sets with kg, reps and RIR, last session's numbers ready to confirm with one tick, set types and per-set notes, and a rest timer that keeps running with the phone locked.</li><li>Nutrition and hydration inside the workout: meal before training, a bottle that empties sip by sip and a reminder to drink after a few sets.</li><li>Coach side: every athlete with last workout and weekly sessions, stats, notes and programs, edited with the same editor the athletes use.</li><li>Built to grow: four languages (IT, EN, DE, FR), kg/lb, an in-app guide, 85 automated tests and strict lints; the first web MVP already runs on Supabase with row-level security per coach.</li></ul>
+      <p>Tech stack: Flutter, Dart | Python, adaptive programming engine, pose estimation and barbell tracking (MediaPipe, planned) | Supabase/PostgreSQL | Android, iOS, Web</p>
+      <p>A project by <a href="/">Manuel Cattoni</a>.</p>
+    </noscript>
+    <!-- Cookieless analytics (no consent banner needed); dashboard at
+         manuca.goatcounter.com. Click events are sent from App.jsx. -->
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

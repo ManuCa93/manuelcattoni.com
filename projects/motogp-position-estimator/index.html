@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The MC monogram is the site's mark: the browser tab, bookmarks, the home
+         screen and the favicon Google shows beside the result. Google wants a
+         square in multiples of 48px, hence the 192 PNG next to the SVG. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Light and dark follow the device; the bar colours match --bg in each. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="MotoGP's whole history since 2002 in one site: live predictions tested against reality, every rider, season, race and circuit, plus an Instagram page whose top Reel passed 720,000 views."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/projects/motogp-position-estimator/" />
+    <title>MotoGPD4ta: MotoGP Analytics &amp; AI — Manuel Cattoni</title>
+
+    <!-- Link previews. The homepage uses the portrait (self-hosted, so Google
+         can crawl it); each project page gets its own card instead, swapped in
+         at build time by vite.config.js. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manuel Cattoni" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="MotoGPD4ta: MotoGP Analytics &amp; AI — Manuel Cattoni" />
+    <meta
+      property="og:description"
+      content="MotoGP's whole history since 2002 in one site: live predictions tested against reality, every rider, season, race and circuit, plus an Instagram page whose top Reel passed 720,000 views."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/motogp-position-estimator.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MotoGPD4ta: MotoGP Analytics &amp; AI" />
+    <meta property="og:url" content="https://manuelcattoni.com/projects/motogp-position-estimator/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MotoGPD4ta: MotoGP Analytics &amp; AI — Manuel Cattoni" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/motogp-position-estimator.jpg" />
+
+    <!-- Tells search engines that this page IS a person, so a search for the
+         name can surface the site rather than just the repositories. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"MotoGPD4ta: MotoGP Analytics & AI","description":"MotoGP's whole history since 2002 in one site: live predictions tested against reality, every rider, season, race and circuit, plus an Instagram page whose top Reel passed 720,000 views.","url":"https://manuelcattoni.com/projects/motogp-position-estimator/","image":"https://manuelcattoni.com/og/motogp-position-estimator.jpg","author":{"@type":"Person","@id":"https://manuelcattoni.com/#person","name":"Manuel Cattoni","url":"https://manuelcattoni.com/"},"keywords":"Python, Flask, scikit-learn, XGBoost, Pandas, SQLite, Chart.js, Plotly, Google Gemini | Render, Instagram"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel Cattoni","item":"https://manuelcattoni.com/"},{"@type":"ListItem","position":2,"name":"MotoGPD4ta: MotoGP Analytics & AI","item":"https://manuelcattoni.com/projects/motogp-position-estimator/"}]}]}</script>
+    <script type="module" crossorigin src="/assets/main-FtfXQ8Dy.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-OS5ULdsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/simple-icons-C3Nw1KEE.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-4Ycp8Mvo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>MotoGPD4ta: MotoGP Analytics &amp; AI</h1>
+      <p>MotoGP's whole history since 2002 in one site: live predictions tested against reality, every rider, season, race and circuit, plus an Instagram page whose top Reel passed 720,000 views.</p>
+      <p>What started as a lap-time predictor is now MotoGPD4ta, a full MotoGP data site. A SQLite pipeline reads the official timing sheets of MotoGP, Moto2 and Moto3 from 2002 to today (about 980,000 laps) and updates itself after every session. On top of it sit two halves: Machine Learning looks ahead (live session replays with lap-time and position predictions, pre-race pace, and a public page showing how wrong the models are), History looks back (riders, constructors, seasons, race weekends, circuits and trivia, each with comparisons). The site has light and dark themes, five languages, a personalised home with your own charts and a data assistant that answers questions in plain words. Its content feeds the @MotogpD4ta Instagram page, opened in October 2026: in its first seven weeks it published 130+ posts, passed 1.1 million views and 450 followers, and one Reel alone reached 720,000 views with 64,000 likes and 6,800 shares.</p>
+      <ul><li>Live predictions, tested in the open: session replays where an ensemble (XGBoost, SVR, neural network, Ridge, AdaBoost) predicts lap times and positions sector by sector, a pre-race pace and tyre model, and a Models page with the error track by track against a naive baseline.</li><li>History since 2002 in three classes: every rider's career and head-to-heads, every constructor season by season, the championships with their comebacks, the constructors' title counted 9 ways, and estimated salaries against points.</li><li>Race weekend analysis: 1-10 weekend ratings against riders on the same bike, ideal lap, position and pace lap by lap, race trace, overtakes and laps led.</li><li>Circuits and trivia: layouts, who wins where, pole laps year after year, the steadiest finishers, grid age and pole laps compared with Formula 1 on shared tracks.</li><li>Built for everyone: personalised home with saved charts, search across every rider, race and season, five languages, light/dark themes, PNG and Instagram-ready export of every chart, and a Gemini-powered data assistant with per-user quotas.</li><li>Instagram @MotogpD4ta (new): 130+ data posts in seven weeks, 1.1M+ views and 450+ followers; the title-comeback Reel reached 720k views, the &quot;Pecco in three eras&quot; carousel 50k. Every post's numbers are tracked to decide what to publish next.</li></ul>
+      <p>Tech stack: Python, Flask, scikit-learn, XGBoost, Pandas, SQLite, Chart.js, Plotly, Google Gemini | Render, Instagram</p>
+      <p>A project by <a href="/">Manuel Cattoni</a>.</p>
+    </noscript>
+    <!-- Cookieless analytics (no consent banner needed); dashboard at
+         manuca.goatcounter.com. Click events are sent from App.jsx. -->
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

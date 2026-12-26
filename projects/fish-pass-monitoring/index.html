@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The MC monogram is the site's mark: the browser tab, bookmarks, the home
+         screen and the favicon Google shows beside the result. Google wants a
+         square in multiples of 48px, hence the 192 PNG next to the SVG. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Light and dark follow the device; the bar colours match --bg in each. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Computer vision for an environmental-science thesis: an AI pre-filter that went through 1,463 hours of underwater video from a fish pass on the river Oglio and handed back only the moments worth a person's time."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/projects/fish-pass-monitoring/" />
+    <title>Hei, fiskene!: AI Fish-Pass Monitoring — Manuel Cattoni</title>
+
+    <!-- Link previews. The homepage uses the portrait (self-hosted, so Google
+         can crawl it); each project page gets its own card instead, swapped in
+         at build time by vite.config.js. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manuel Cattoni" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="Hei, fiskene!: AI Fish-Pass Monitoring — Manuel Cattoni" />
+    <meta
+      property="og:description"
+      content="Computer vision for an environmental-science thesis: an AI pre-filter that went through 1,463 hours of underwater video from a fish pass on the river Oglio and handed back only the moments worth a person's time."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/fish-pass-monitoring.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hei, fiskene!: AI Fish-Pass Monitoring" />
+    <meta property="og:url" content="https://manuelcattoni.com/projects/fish-pass-monitoring/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hei, fiskene!: AI Fish-Pass Monitoring — Manuel Cattoni" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/fish-pass-monitoring.jpg" />
+
+    <!-- Tells search engines that this page IS a person, so a search for the
+         name can surface the site rather than just the repositories. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Hei, fiskene!: AI Fish-Pass Monitoring","description":"Computer vision for an environmental-science thesis: an AI pre-filter that went through 1,463 hours of underwater video from a fish pass on the river Oglio and handed back only the moments worth a person's time.","url":"https://manuelcattoni.com/projects/fish-pass-monitoring/","image":"https://manuelcattoni.com/og/fish-pass-monitoring.jpg","author":{"@type":"Person","@id":"https://manuelcattoni.com/#person","name":"Manuel Cattoni","url":"https://manuelcattoni.com/"},"keywords":"Python, PyTorch, Ultralytics YOLOv8, OpenCV, FFmpeg, pandas | Desktop app with local or cloud GPUs"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel Cattoni","item":"https://manuelcattoni.com/"},{"@type":"ListItem","position":2,"name":"Hei, fiskene!: AI Fish-Pass Monitoring","item":"https://manuelcattoni.com/projects/fish-pass-monitoring/"}]}]}</script>
+    <script type="module" crossorigin src="/assets/main-FtfXQ8Dy.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-OS5ULdsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/simple-icons-C3Nw1KEE.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-4Ycp8Mvo.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Hei, fiskene!: AI Fish-Pass Monitoring</h1>
+      <p>Computer vision for an environmental-science thesis: an AI pre-filter that went through 1,463 hours of underwater video from a fish pass on the river Oglio and handed back only the moments worth a person's time.</p>
+      <p>Fish passes let fish get past the weirs that cut a river in two, and the only way to know if one works is to watch who uses it. An underwater camera at the Sarnico fish pass filmed day and night from April to June 2026, far more video than anyone could review. It is Edoardo Cicolin's bachelor's thesis in Environmental and Natural Sciences (University of Insubria), which I guided and supported together with Alessio Carnevale, Alessandro Macchi and Alberto Bottelli: a detector finds and tracks anything fish-shaped, a second network double-checks what it found, and a person reviews only the clips that survive, deciding species, number and direction. A desktop app wraps the whole loop, from processing new video to retraining the model on its own mistakes. The showcase page walks through it with real frames from the camera.</p>
+      <ul><li>88.5% of 1,463 hours of footage never needed watching; in April and May, less than 1% was left to review.</li><li>Two networks in a row: a YOLOv8 detector with tracking finds the candidates, an image classifier throws out debris, bubbles and reflections.</li><li>Trained on 7,757 hand-labelled images over 11 fine-tuning rounds, each one learning from the false alarms and missed fish of the last: precision 0.849 and recall 0.866 on held-out test images.</li><li>Honest about its limits: checked against 24.6 hours watched in full, it found 16 of 40 fish passages, which is why it's a filter for a person and not a counter.</li><li>586 fish identified in April and May, mostly barbel and chub, plus rarer finds like the European eel.</li></ul>
+      <p>Tech stack: Python, PyTorch, Ultralytics YOLOv8, OpenCV, FFmpeg, pandas | Desktop app with local or cloud GPUs</p>
+      <p>A project by <a href="/">Manuel Cattoni</a>.</p>
+    </noscript>
+    <!-- Cookieless analytics (no consent banner needed); dashboard at
+         manuca.goatcounter.com. Click events are sent from App.jsx. -->
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

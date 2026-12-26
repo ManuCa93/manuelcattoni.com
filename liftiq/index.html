@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/assets/logo-BSc1nKJe.png" />
+    <link rel="apple-touch-icon" href="/assets/logo-BSc1nKJe.png" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark" />
+    <title>LiftIQ — The training plan that learns from every rep</title>
+    <meta
+      name="description"
+      content="LiftIQ connects strength athletes and their coaches in one live session: every set, sip and meal logged from the phone, a program that adapts to how you really lifted, and AI video analysis of your technique."
+    />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/liftiq/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LiftIQ" />
+    <meta property="og:title" content="LiftIQ — The training plan that learns from every rep" />
+    <meta
+      property="og:description"
+      content="Athlete and coach in one live session: every set, sip and meal logged from the phone, a program that adapts every week, and AI video analysis of your technique."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/liftiq.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://manuelcattoni.com/liftiq/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/liftiq.jpg" />
+
+    <link rel="preload" href="/liftiq/adwaita-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/liftiq-D11t8jPx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/simple-icons-C3Nw1KEE.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="modulepreload" crossorigin href="/assets/lenis-Cck8byaZ.js">
+    <link rel="stylesheet" crossorigin href="/assets/lenis-fOJvfYOR.css">
+    <link rel="stylesheet" crossorigin href="/assets/liftiq-j4Wdwnuk.css">
+  </head>
+  <body>
+    <!-- The 3D phones live in one fixed canvas; every section below tells them
+         where to stand through data-phone. -->
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="drag-hint" id="drag-hint" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 15.5-6.2" /><path d="M21 12a9 9 0 0 1-15.5 6.2" /><path d="M18.5 2v4h-4" /><path d="M5.5 22v-4h4" />
+      </svg>
+      <span class="when-mouse" data-i18n="hint.drag">Drag the phone to turn it</span>
+      <span class="when-touch" data-i18n="hint.swipe">Swipe the phone sideways</span>
+    </div>
+
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="LiftIQ">
+        <img src="/assets/logo-BSc1nKJe.png" alt="" width="34" height="34" />
+        <span>Lift<b>IQ</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#app" data-i18n="nav.app">The app</a>
+        <a href="#coach" data-i18n="nav.coach">Coach</a>
+        <a href="#adaptive" data-i18n="nav.adaptive">Adaptive plans</a>
+        <a href="#vision" data-i18n="nav.vision">AI vision</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+      </nav>
+      <div class="nav-end">
+        <button class="lang" id="lang" type="button" aria-label="Italiano">IT</button>
+        <a class="btn btn-primary btn-sm" href="#join" data-i18n="nav.cta">Early access</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top" data-phone="hero">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="pulse"></span><span data-i18n="hero.eyebrow">For strength athletes &amp; their coaches</span></p>
+          <h1 class="reveal" data-i18n="hero.title">The training plan that <em>learns</em> from every rep.</h1>
+          <p class="lead reveal" data-i18n="hero.lead">
+            Athlete and coach on the same session, live or later: every set, sip and meal logged from the phone, a
+            program that adapts to how you really lifted, and soon an AI eye on your technique.
+          </p>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary" href="#join" data-i18n="hero.cta">Get early access</a>
+            <a class="btn btn-ghost" href="/liftiq/app/" data-i18n="hero.app">Open the app</a>
+          </div>
+          <div class="backed reveal">
+            <span class="mini" data-i18n="hero.born">Born at</span>
+            <a class="logo logo-supsi" href="https://www.supsi.ch" target="_blank" rel="noopener" aria-label="SUPSI">
+              <img src="/liftiq/logos/supsi-white.svg" alt="SUPSI" width="96" height="26" />
+            </a>
+            <a
+              class="logo logo-garage"
+              href="https://startupgarage.dti.supsi.ch/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Startup Garage 177"
+            >
+              <img src="/liftiq/logos/garage177-white.png" alt="" width="40" height="40" />
+              <span>Startup Garage<b>177</b></span>
+            </a>
+          </div>
+        </div>
+        <div class="phone-slot" aria-hidden="true"></div>
+        <a class="scroll-hint" href="#app" aria-label="Scroll"><span></span></a>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>RPE</span><i>✦</i><span>RIR</span><i>✦</i><span>e1RM</span><i>✦</i><span>LIVE COACHING</span><i>✦</i>
+          <span>BAR PATH</span><i>✦</i><span>POSE ESTIMATION</span><i>✦</i><span>HYDRATION</span><i>✦</i><span>OFFLINE-FIRST</span><i>✦</i>
+          <span>RPE</span><i>✦</i><span>RIR</span><i>✦</i><span>e1RM</span><i>✦</i><span>LIVE COACHING</span><i>✦</i>
+          <span>BAR PATH</span><i>✦</i><span>POSE ESTIMATION</span><i>✦</i><span>HYDRATION</span><i>✦</i><span>OFFLINE-FIRST</span><i>✦</i>
+        </div>
+      </div>
+
+      <!-- THE APP: scrollytelling, the phone changes screen at each step -->
+      <section class="story" id="app">
+        <header class="section-head reveal">
+          <p class="kicker"><span>01</span><span data-i18n="app.kicker">The app · live today</span></p>
+          <h2 data-i18n="app.title">Built for the gym floor, not for a spreadsheet.</h2>
+        </header>
+
+        <article class="step" data-phone="live">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num">01 / 04</p>
+            <h3 data-i18n="s1.title">Log a set in one tap.</h3>
+            <p data-i18n="s1.body">
+              Last session's numbers are already there in grey: tick the set and they become today's. Kilos, reps and
+              RIR for every set, warm-ups, drops and failure sets, a note when you need one.
+            </p>
+            <ul class="chips">
+              <li data-i18n="s1.c1">Prefilled from last time</li>
+              <li data-i18n="s1.c2">RIR per set</li>
+              <li data-i18n="s1.c3">Saved as you go</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step" data-phone="rest">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num">02 / 04</p>
+            <h3 data-i18n="s2.title">Rest timer that survives a locked phone.</h3>
+            <p data-i18n="s2.body">
+              The countdown runs from the clock, not from the screen: lock the phone, answer a message, come back on
+              time. A live notification shows the next set, and after a few sets a gentle nudge reminds you to drink.
+            </p>
+            <ul class="chips">
+              <li data-i18n="s2.c1">Live notification</li>
+              <li data-i18n="s2.c2">+15 s / skip</li>
+              <li class="water" data-i18n="s2.c3">Drink reminder</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step" data-phone="fuel">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num">03 / 04</p>
+            <h3 data-i18n="s3.title">Fuel is part of the session.</h3>
+            <p data-i18n="s3.body">
+              What you ate before training, the bottle you brought, the supplements: logged in two taps before you
+              start. Water is counted sip by sip, and every set takes one automatically.
+            </p>
+            <ul class="chips">
+              <li class="water" data-i18n="s3.c1">Sip-by-sip water</li>
+              <li class="food" data-i18n="s3.c2">Pre / intra / post meals</li>
+              <li class="supp" data-i18n="s3.c3">Supplements</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step" data-phone="detail">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num">04 / 04</p>
+            <h3 data-i18n="s4.title">Every session, measured.</h3>
+            <p data-i18n="s4.body">
+              Duration, volume, sets and water, with the top set of each exercise. This is the data the adaptive
+              engine learns from: real numbers, logged where they happen.
+            </p>
+            <ul class="chips">
+              <li data-i18n="s4.c1">Volume &amp; top sets</li>
+              <li data-i18n="s4.c2">Estimated 1RM</li>
+              <li data-i18n="s4.c3">kg or lb</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- COACH: two phones, one session. What the athlete logs lands on the coach's phone. -->
+      <section class="duo" id="coach" data-phone="duo">
+        <div class="duo-copy">
+          <p class="kicker reveal"><span>02</span><span data-i18n="duo.kicker">Coach · live or later</span></p>
+          <h2 class="reveal" data-i18n="duo.title">Your coach, <em>live</em> or later.</h2>
+          <p class="lead reveal" data-i18n="duo.lead">
+            Next to you at the rack or in another city. While you train, everything you log reaches your coach's phone
+            the moment it happens, and a note can come back before the next set. Training alone today? It all stays
+            there for your coach to go through later.
+          </p>
+          <div class="phone-slot" aria-hidden="true"></div>
+          <p class="mode live reveal"><i></i><span data-i18n="duo.live">Live · during the session</span></p>
+          <ul class="duo-list reveal">
+            <li data-kind="fuel">
+              <i class="dot food"></i>
+              <div><b data-i18n="duo.l1t">Before</b><span data-i18n="duo.l1">what they ate, the supplements, the bottle they brought</span></div>
+            </li>
+            <li data-kind="sets">
+              <i class="dot volt"></i>
+              <div><b data-i18n="duo.l2t">During</b><span data-i18n="duo.l2">every set with load, reps and RIR, every sip of water</span></div>
+            </li>
+            <li data-kind="video">
+              <i class="dot info"></i>
+              <div><b data-i18n="duo.l3t">Videos</b><span data-i18n="duo.l3">each lift with the AI's pose analysis on top</span></div>
+            </li>
+            <li data-kind="note">
+              <i class="dot info"></i>
+              <div><b data-i18n="duo.l4t">Back to the athlete</b><span data-i18n="duo.l4">a note or a change, before the next set</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="story story-tight" aria-label="Coach tools">
+        <article class="step" data-phone="session">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num mode later"><i></i><span data-i18n="c1.num">Later · after the session</span></p>
+            <h3 data-i18n="c1.title">The whole day, not just the sets.</h3>
+            <p data-i18n="c1.body">
+              Open any workout and see it all: the meal before and the one after with their times, the supplements,
+              the water drunk and every set. Enough to tell a bad day from a bad program.
+            </p>
+            <ul class="chips">
+              <li class="food" data-i18n="c1.c1">Pre &amp; post-workout meals</li>
+              <li class="supp" data-i18n="c1.c2">Supplements</li>
+              <li class="water" data-i18n="c1.c3">Water</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="step" data-phone="coach">
+          <div class="phone-slot" aria-hidden="true"></div>
+          <div class="step-card">
+            <p class="step-num mode later"><i></i><span data-i18n="c2.num">Later · whenever the coach has time</span></p>
+            <h3 data-i18n="c2.title">Every athlete, one tap away.</h3>
+            <p data-i18n="c2.body">
+              The roster shows who trained this week. Open an athlete for their stats, history and notes, then rewrite
+              the program with the same editor they use. Every program says who wrote it: athlete, coach or AI.
+            </p>
+            <ul class="chips">
+              <li class="info" data-i18n="c2.c1">Coach dashboard</li>
+              <li data-i18n="c2.c2">Shared program editor</li>
+              <li data-i18n="c2.c3">Works offline, syncs later</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- ADAPTIVE ENGINE: the controls rewrite the plan shown on the phone -->
+      <section class="feature" id="adaptive" data-phone="adaptive">
+        <div class="feature-copy">
+          <p class="kicker reveal"><span>03</span><span data-i18n="ad.kicker">Adaptive plans · in development</span></p>
+          <h2 class="reveal" data-i18n="ad.title">Next week is written by <em>this</em> week.</h2>
+          <p class="lead reveal" data-i18n="ad.lead">
+            The coach sets the mesocycle. Then the engine reads every logged set, its RIR and any discomfort, and
+            adjusts load, volume and exercises for the week after. Try it: tell it how your last squat felt.
+          </p>
+          <div class="phone-slot" aria-hidden="true"></div>
+
+          <div class="engine reveal" id="engine">
+            <div class="engine-last">
+              <span class="mini" data-i18n="ad.last">Last week</span>
+              <strong>Squat 4×5 @ 140 kg</strong>
+              <span class="mini muted" data-i18n="ad.target">target RIR 2</span>
+            </div>
+
+            <fieldset class="rir">
+              <legend data-i18n="ad.question">Reps left in the tank on your last set (RIR)</legend>
+              <div class="seg" role="radiogroup" id="rir">
+                <button type="button" role="radio" data-rir="0">0</button>
+                <button type="button" role="radio" data-rir="1">1</button>
+                <button type="button" role="radio" data-rir="2">2</button>
+                <button type="button" role="radio" data-rir="3">3</button>
+                <button type="button" role="radio" data-rir="4">4+</button>
+              </div>
+              <div class="seg-scale"><span data-i18n="ad.failure">to failure</span><span data-i18n="ad.easy">too easy</span></div>
+            </fieldset>
+
+            <label class="switch">
+              <input type="checkbox" id="pain" />
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span data-i18n="ad.pain">Knee discomfort reported</span>
+            </label>
+
+            <div class="engine-out" aria-live="polite">
+              <div class="engine-pulse" aria-hidden="true"></div>
+              <span class="mini" data-i18n="ad.next">Next week · adjusted</span>
+              <strong class="rx" id="rx">Squat 4×5 @ 142.5 kg</strong>
+              <span class="delta" id="rx-delta">+2.5 kg</span>
+              <p id="rx-why"></p>
+            </div>
+
+            <div class="e1rm">
+              <div class="e1rm-head">
+                <span class="mini" data-i18n="ad.e1rm">Estimated 1RM (Epley)</span>
+                <strong id="e1rm-val">—</strong>
+              </div>
+              <svg id="e1rm-chart" viewBox="0 0 320 110" preserveAspectRatio="none" role="img" aria-label="e1RM trend"></svg>
+            </div>
+            <p class="fine" data-i18n="ad.fine">Illustrative rules: the real engine is in development.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI VISION: the phone screen becomes the camera, with a live pose overlay -->
+      <section class="feature feature-right" id="vision" data-phone="vision">
+        <div class="feature-copy">
+          <p class="kicker reveal"><span>04</span><span data-i18n="vi.kicker">AI video analysis · next</span></p>
+          <h2 class="reveal" data-i18n="vi.title">An expert eye, <em>every</em> set.</h2>
+          <p class="lead reveal" data-i18n="vi.lead">
+            Film the lift, get the analysis a coach would give you standing next to the rack. Barbell tracking for
+            path and speed, pose estimation for joint angles, depth and asymmetries, straight into your program and
+            onto your coach's phone.
+          </p>
+          <div class="phone-slot" aria-hidden="true"></div>
+
+          <div class="vision-panel reveal">
+            <div class="metrics" id="metrics">
+              <div class="metric"><span class="mini" data-i18n="vi.knee">Knee angle</span><strong data-m="knee">—</strong></div>
+              <div class="metric"><span class="mini" data-i18n="vi.hip">Hip angle</span><strong data-m="hip">—</strong></div>
+              <div class="metric"><span class="mini" data-i18n="vi.torso">Torso lean</span><strong data-m="torso">—</strong></div>
+              <div class="metric"><span class="mini" data-i18n="vi.speed">Bar speed</span><strong data-m="speed">—</strong></div>
+              <div class="metric wide">
+                <span class="mini" data-i18n="vi.depth">Depth</span><strong data-m="depth">—</strong>
+              </div>
+            </div>
+            <div class="velocity">
+              <div class="velocity-head">
+                <span class="mini" data-i18n="vi.velocity">Bar velocity · last rep</span>
+                <span class="mini stick"><i></i><span data-i18n="vi.sticking">sticking point</span></span>
+              </div>
+              <svg id="velocity-chart" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Bar velocity"></svg>
+            </div>
+            <ul class="vision-list">
+              <li><b data-i18n="vi.l1t">Bar path</b><span data-i18n="vi.l1">drift from the vertical line over mid-foot</span></li>
+              <li><b data-i18n="vi.l2t">Sticking point</b><span data-i18n="vi.l2">where the bar slows down the most</span></li>
+              <li><b data-i18n="vi.l3t">Asymmetries</b><span data-i18n="vi.l3">knee cave and left/right shifts, flagged when they repeat</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIENCE -->
+      <section class="audience" id="who" data-phone="away">
+        <header class="section-head center reveal">
+          <p class="kicker"><span>05</span><span data-i18n="who.kicker">Who it's for</span></p>
+          <h2 data-i18n="who.title">One platform, both sides of the rack.</h2>
+        </header>
+        <div class="cards">
+          <article class="card tilt reveal">
+            <span class="card-tag" data-i18n="who.a.tag">Athletes · free</span>
+            <h3 data-i18n="who.a.title">Train with a plan that keeps up with you.</h3>
+            <ul>
+              <li data-i18n="who.a.1">Your data is yours, even if you change coach</li>
+              <li data-i18n="who.a.2">Live workout logging, offline-first</li>
+              <li data-i18n="who.a.3">Programs that adapt every week</li>
+              <li data-i18n="who.a.4">Technique feedback from your own videos</li>
+            </ul>
+          </article>
+          <article class="card tilt reveal">
+            <span class="card-tag info" data-i18n="who.c.tag">Coaches · monthly plan</span>
+            <h3 data-i18n="who.c.title">Coach more athletes, guess less.</h3>
+            <ul>
+              <li data-i18n="who.c.1">Every athlete's session live, or reviewed when you have time</li>
+              <li data-i18n="who.c.2">Write mesocycles once, let the engine fine-tune them</li>
+              <li data-i18n="who.c.3">Video notes with joint angles and bar path</li>
+              <li data-i18n="who.c.4">Import the Excel sheets you already use</li>
+            </ul>
+          </article>
+        </div>
+        <ul class="facts reveal">
+          <li><strong data-count="4">4</strong><span data-i18n="facts.lang">languages: IT, EN, DE, FR</span></li>
+          <li><strong data-count="130">130</strong><span data-i18n="facts.tests">automated tests, app and API</span></li>
+          <li><strong data-count="8">8</strong><span data-i18n="facts.guide">animated in-app tutorials</span></li>
+          <li><strong>0</strong><span data-i18n="facts.offline">bars of signal needed to train</span></li>
+        </ul>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="roadmap" id="roadmap" data-phone="away">
+        <header class="section-head center reveal">
+          <p class="kicker"><span>06</span><span data-i18n="rm.kicker">Roadmap</span></p>
+          <h2 data-i18n="rm.title">From spreadsheet to AI coach.</h2>
+        </header>
+        <ol class="timeline" id="timeline">
+          <li class="done reveal">
+            <span class="state" data-i18n="rm.done">Done</span>
+            <h3 data-i18n="rm.1t">Web MVP</h3>
+            <p data-i18n="rm.1">React + Supabase: the data model, estimated 1RM and the Excel import coaches use today.</p>
+          </li>
+          <li class="done reveal">
+            <span class="state" data-i18n="rm.live">Live</span>
+            <h3 data-i18n="rm.2t">Mobile app</h3>
+            <p data-i18n="rm.2">Flutter, mobile-first: live logging, rest timer, nutrition, coach view, four languages.</p>
+          </li>
+          <li class="done reveal">
+            <span class="state" data-i18n="rm.done">Done</span>
+            <h3 data-i18n="rm.3t">Python backend</h3>
+            <p data-i18n="rm.3">FastAPI accounts and sync, with an offline queue that sends changes when the network is back.</p>
+          </li>
+          <li class="now reveal">
+            <span class="state" data-i18n="rm.building">Building</span>
+            <h3 data-i18n="rm.4t">Adaptive engine</h3>
+            <p data-i18n="rm.4">Next week's load, volume and exercises from RPE, RIR and reported discomfort.</p>
+          </li>
+          <li class="next reveal">
+            <span class="state" data-i18n="rm.next">Next</span>
+            <h3 data-i18n="rm.5t">AI video analysis</h3>
+            <p data-i18n="rm.5">Barbell tracking and pose estimation (MediaPipe) turned into technique notes.</p>
+          </li>
+          <li class="later reveal">
+            <span class="state" data-i18n="rm.later">Later</span>
+            <h3 data-i18n="rm.6t">Wearables &amp; more sports</h3>
+            <p data-i18n="rm.6">Garmin, Whoop, Apple Health; then CrossFit, calisthenics and endurance.</p>
+          </li>
+        </ol>
+
+        <div class="stack reveal">
+          <div class="stack-group">
+            <span class="mini" data-i18n="stack.built">Built with</span>
+            <ul data-stack="built">
+              <li>Flutter</li><li>Dart</li><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>React</li><li>Supabase</li>
+            </ul>
+          </div>
+          <div class="stack-group next">
+            <span class="mini" data-i18n="stack.next">Next, for the vision</span>
+            <ul data-stack="next">
+              <li>MediaPipe</li><li>OpenCV</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOIN -->
+      <section class="join" id="join" data-phone="join">
+        <div class="join-inner reveal">
+          <h2 data-i18n="join.title">Lift with us.</h2>
+          <p class="lead" data-i18n="join.lead">
+            LiftIQ is being built right now. Want to try it first, coach with it, or help build it?
+          </p>
+          <div class="cta-row center">
+            <a class="btn btn-primary btn-lg" id="mail" href="mailto:manuel.cattoni93@gmail.com?subject=LiftIQ%20early%20access" data-i18n="join.cta">Request early access</a>
+            <a class="btn btn-ghost btn-lg" href="/liftiq/app/" data-i18n="join.app">Try the app</a>
+            <a class="btn btn-ghost btn-lg" href="/projects/liftiq/" data-i18n="join.more">Read the project story</a>
+          </div>
+          <div class="phone-slot" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <span>© 2026 LiftIQ</span>
+        <a href="/" data-i18n="footer.by">Built by Manuel Cattoni</a>
+      </div>
+      <div class="footer-logos">
+        <span data-i18n="footer.garage">Born in the SUPSI Startup Garage</span>
+        <a class="logo" href="https://www.supsi.ch" target="_blank" rel="noopener" aria-label="SUPSI">
+          <img src="/liftiq/logos/supsi-white.svg" alt="SUPSI" width="74" height="20" />
+        </a>
+        <a class="logo" href="https://startupgarage.dti.supsi.ch/" target="_blank" rel="noopener" aria-label="Startup Garage 177">
+          <img src="/liftiq/logos/garage177-white.png" alt="Startup Garage 177" width="30" height="30" />
+        </a>
+      </div>
+    </footer>
+
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>
