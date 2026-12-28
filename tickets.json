@@ -1,67 +1,6 @@
 {
   "tickets": [
     {
-      "book": "BW",
-      "id": "a7048eabbb7b307508be",
-      "legs": [
-        {
-          "away": "Inter",
-          "home": "Lecce",
-          "kickoff": "2026-12-18T19:45:00+00:00",
-          "league": "SA",
-          "odds": 1.3,
-          "pick": "2",
-          "score": [
-            1,
-            5
-          ],
-          "void": false
-        },
-        {
-          "away": "Hull",
-          "home": "Man City",
-          "kickoff": "2026-12-19T15:00:00+00:00",
-          "league": "PL",
-          "odds": 1.27,
-          "pick": "1",
-          "score": [
-            2,
-            1
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.651,
-      "profit": 0.651,
-      "recorded": "2026-12-18T15:05:57.324799+00:00",
-      "status": "won",
-      "strategy": "market"
-    },
-    {
-      "book": "B365",
-      "id": "a8030f9ad72f27cd08f7",
-      "legs": [
-        {
-          "away": "Inter",
-          "home": "Lecce",
-          "kickoff": "2026-12-18T19:45:00+00:00",
-          "league": "SA",
-          "odds": 1.29,
-          "pick": "2",
-          "score": [
-            1,
-            5
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.29,
-      "profit": 0.29000000000000004,
-      "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "won",
-      "strategy": "seasonal"
-    },
-    {
       "book": "B365",
       "id": "884aa69dffcdff2944eb",
       "legs": [
@@ -291,5 +230,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-28T19:20:49.631191+00:00"
+  "updated": "2026-12-28T23:23:54.820109+00:00"
 }
