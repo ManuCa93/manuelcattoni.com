@@ -277,16 +277,19 @@
           "league": "PL",
           "odds": 1.44,
           "pick": "2",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "void": false
         }
       ],
       "odds": 1.44,
-      "profit": null,
+      "profit": -1,
       "recorded": "2026-12-24T15:51:25+00:00",
-      "status": "open",
+      "status": "lost",
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-27T20:00:24.959708+00:00"
+  "updated": "2026-12-28T02:26:20.683909+00:00"
 }
