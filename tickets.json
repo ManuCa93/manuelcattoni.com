@@ -2,30 +2,6 @@
   "tickets": [
     {
       "book": "B365",
-      "id": "ce0614175eac15905a72",
-      "legs": [
-        {
-          "away": "Sociedad",
-          "home": "Barcelona",
-          "kickoff": "2026-12-19T20:00:00+00:00",
-          "league": "PD",
-          "odds": 1.14,
-          "pick": "1",
-          "score": [
-            3,
-            0
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.14,
-      "profit": 0.1399999999999999,
-      "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "won",
-      "strategy": "seasonal"
-    },
-    {
-      "book": "B365",
       "id": "e013d49173d870e95de8",
       "legs": [
         {
@@ -269,5 +245,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-29T16:43:29.277559+00:00"
+  "updated": "2026-12-29T20:47:51.320864+00:00"
 }
