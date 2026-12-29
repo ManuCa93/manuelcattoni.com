@@ -2,30 +2,6 @@
   "tickets": [
     {
       "book": "B365",
-      "id": "884aa69dffcdff2944eb",
-      "legs": [
-        {
-          "away": "Hull",
-          "home": "Man City",
-          "kickoff": "2026-12-19T15:00:00+00:00",
-          "league": "PL",
-          "odds": 1.25,
-          "pick": "1",
-          "score": [
-            2,
-            1
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.25,
-      "profit": 0.25,
-      "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "won",
-      "strategy": "seasonal"
-    },
-    {
-      "book": "B365",
       "id": "ce0614175eac15905a72",
       "legs": [
         {
@@ -228,7 +204,70 @@
       "recorded": "2026-12-24T15:51:25+00:00",
       "status": "lost",
       "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "f62bcb0c608c3fac780a",
+      "legs": [
+        {
+          "away": "Leeds",
+          "home": "Hull",
+          "kickoff": "2026-12-29T19:30:00+00:00",
+          "league": "PL",
+          "odds": 1.8,
+          "pick": "2",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.8,
+      "profit": null,
+      "recorded": "2026-12-29T16:43:27+00:00",
+      "status": "open",
+      "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "4f765b50173047c74866",
+      "legs": [
+        {
+          "away": "Arsenal",
+          "home": "Fulham",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "league": "PL",
+          "odds": 1.5,
+          "pick": "2",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.5,
+      "profit": null,
+      "recorded": "2026-12-29T16:43:27+00:00",
+      "status": "open",
+      "strategy": "seasonal"
+    },
+    {
+      "book": "B365",
+      "id": "c76d25668e0484e45d25",
+      "legs": [
+        {
+          "away": "Sunderland",
+          "home": "Man United",
+          "kickoff": "2026-12-30T19:30:00+00:00",
+          "league": "PL",
+          "odds": 1.57,
+          "pick": "1",
+          "score": null,
+          "void": false
+        }
+      ],
+      "odds": 1.57,
+      "profit": null,
+      "recorded": "2026-12-29T16:43:27+00:00",
+      "status": "open",
+      "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-29T04:26:52.796309+00:00"
+  "updated": "2026-12-29T16:43:29.277559+00:00"
 }
