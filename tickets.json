@@ -2,30 +2,6 @@
   "tickets": [
     {
       "book": "B365",
-      "id": "a9bdd14970a3f8dbf7ab",
-      "legs": [
-        {
-          "away": "Real Madrid",
-          "home": "La Coruna",
-          "kickoff": "2026-12-20T20:00:00+00:00",
-          "league": "PD",
-          "odds": 1.22,
-          "pick": "2",
-          "score": [
-            0,
-            3
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.22,
-      "profit": 0.21999999999999997,
-      "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "won",
-      "strategy": "seasonal"
-    },
-    {
-      "book": "B365",
       "id": "cb0a8e8b946fb91b5683",
       "legs": [
         {
@@ -187,5 +163,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-30T16:25:47.053463+00:00"
+  "updated": "2026-12-30T20:16:16.768870+00:00"
 }
