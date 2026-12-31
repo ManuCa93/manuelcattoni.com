@@ -2,30 +2,6 @@
   "tickets": [
     {
       "book": "B365",
-      "id": "cb0a8e8b946fb91b5683",
-      "legs": [
-        {
-          "away": "Betis",
-          "home": "Ath Bilbao",
-          "kickoff": "2026-12-21T20:00:00+00:00",
-          "league": "PD",
-          "odds": 1.91,
-          "pick": "1",
-          "score": [
-            2,
-            1
-          ],
-          "void": false
-        }
-      ],
-      "odds": 1.91,
-      "profit": 0.9099999999999999,
-      "recorded": "2026-12-18T15:05:57+00:00",
-      "status": "won",
-      "strategy": "seasonal"
-    },
-    {
-      "book": "B365",
       "id": "7c21234b44486b6e158e",
       "legs": [
         {
@@ -169,5 +145,5 @@
       "strategy": "seasonal"
     }
   ],
-  "updated": "2026-12-31T16:39:41.229112+00:00"
+  "updated": "2026-12-31T20:33:25.687200+00:00"
 }
