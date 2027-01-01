@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The MC monogram is the site's mark: the browser tab, bookmarks, the home
+         screen and the favicon Google shows beside the result. Google wants a
+         square in multiples of 48px, hence the 192 PNG next to the SVG. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Light and dark follow the device; the bar colours match --bg in each. -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Habits, objectives and personal finances in one installable web app. Data stay on the device, with optional encrypted sync. The app interface is in Italian."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/projects/buoni-propositi/" />
+    <title>Buoni propositi | Manuel Cattoni</title>
+
+    <!-- Link previews. The homepage uses the portrait (self-hosted, so Google
+         can crawl it); each project page gets its own card instead, swapped in
+         at build time by vite.config.js. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manuel Cattoni" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="Buoni propositi | Manuel Cattoni" />
+    <meta
+      property="og:description"
+      content="Habits, objectives and personal finances in one installable web app. Data stay on the device, with optional encrypted sync. The app interface is in Italian."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/buoni-propositi.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Buoni propositi" />
+    <meta property="og:url" content="https://manuelcattoni.com/projects/buoni-propositi/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Buoni propositi | Manuel Cattoni" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/buoni-propositi.jpg" />
+
+    <!-- Tells search engines that this page IS a person, so a search for the
+         name can surface the site rather than just the repositories. -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Buoni propositi","description":"Habits, objectives and personal finances in one installable web app. Data stay on the device, with optional encrypted sync. The app interface is in Italian.","url":"https://manuelcattoni.com/projects/buoni-propositi/","image":"https://manuelcattoni.com/og/buoni-propositi.jpg","author":{"@type":"Person","@id":"https://manuelcattoni.com/#person","name":"Manuel Cattoni","url":"https://manuelcattoni.com/"},"keywords":"Flutter Web, JavaScript, WebCrypto, Cloudflare Workers, D1"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel Cattoni","item":"https://manuelcattoni.com/"},{"@type":"ListItem","position":2,"name":"Buoni propositi","item":"https://manuelcattoni.com/projects/buoni-propositi/"}]}]}</script>
+    <script type="module" crossorigin src="/assets/main-BGq2ORPg.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-CZ_8yqEn.js">
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="modulepreload" crossorigin href="/assets/siteConfig-Hb7tQsl8.js">
+    <link rel="modulepreload" crossorigin href="/assets/projectRoutes-52NpFxue.js">
+    <link rel="modulepreload" crossorigin href="/assets/logo-BJmSsGfr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-uDpwrWz5.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Buoni propositi</h1>
+      <p>Habits, objectives and personal finances in one installable web app. Data stay on the device, with optional encrypted sync. The app interface is in Italian.</p>
+      <p>Built to keep daily and weekly habits, one-off objectives, accounts in EUR and CHF, shared expenses and investments in a single offline-first app. It starts without an account and keeps everything on the device. Anyone who wants the same data on phone and PC can turn on sync with an invitation code, a username and a password: a small JavaScript layer handles an offline outbox and conflict replay against Cloudflare Workers and D1, and WebCrypto encrypts the data in the browser first. The host cannot read them, and losing both password and recovery code means losing the online copy. The app interface is currently in Italian only.</p>
+      <ul><li>Daily and weekly habits with streaks, a year of dots and one-off objectives kept separate.</li><li>Accounts in EUR and CHF converted at the European Central Bank rate, plus transfers between accounts.</li><li>Shared expenses where only your share counts in your spending and the app remembers what friends owe you.</li><li>Investments tracked with commissions, taxes, dividends and charts, plus one-tap amount hiding.</li><li>Works on phone and PC, installs on the home screen, opens offline and supports light and dark themes.</li><li>Data stay on the device by default; optional sync, encrypted in the browser with WebCrypto, on Cloudflare Workers and D1.</li></ul>
+      <p>Tech stack: Flutter Web, JavaScript, WebCrypto, Cloudflare Workers, D1</p>
+      <p>A project by <a href="/">Manuel Cattoni</a>.</p>
+    </noscript>
+    <!-- Cookieless analytics (no consent banner needed); dashboard at
+         manuca.goatcounter.com. Click events are sent from App.jsx. -->
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>

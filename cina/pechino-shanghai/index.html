@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cina 2027</title>
+</head>
+<body>
+  <a id="map-link" href="../">Apri la mappa della Cina</a>
+  <script>
+    const localFile = /\/mappa-cina-[^/]+\.html$/.test(location.pathname)
+    const target = new URL(localFile ? 'scelta-cina.html' : '../', location.href)
+    const params = new URLSearchParams(location.hash.slice(1))
+    if (!params.has('giro')) params.set('giro', "sh-bj")
+    if (params.get('pagina') === 'links' && !params.has('contesto')) {
+      params.set('contesto', params.get('giro'))
+    }
+    target.hash = params.toString()
+    document.querySelector('#map-link').href = target.href
+    location.replace(target.href)
+  </script>
+</body>
+</html>

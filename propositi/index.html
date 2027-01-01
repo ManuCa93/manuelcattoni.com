@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/propositi/logo.svg" />
+    <link rel="apple-touch-icon" href="/propositi/logo.svg" />
+    <meta name="theme-color" content="#f0f2fa" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Buoni propositi: habits and money in one private web app</title>
+    <meta
+      name="description"
+      content="Track daily and weekly habits, separate one-off objectives, accounts in euros and Swiss francs, shared expenses and investments. Saved on your device, with optional encrypted sync."
+    />
+    <meta name="author" content="Manuel Cattoni" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://manuelcattoni.com/propositi/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Buoni propositi" />
+    <meta property="og:title" content="Buoni propositi: habits and money in one private web app" />
+    <meta
+      property="og:description"
+      content="Habits with streaks and a year of dots, accounts in € and CHF, shared expenses and investments. Saved on your device, with optional encrypted sync."
+    />
+    <meta property="og:image" content="https://manuelcattoni.com/og/buoni-propositi.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://manuelcattoni.com/propositi/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://manuelcattoni.com/og/buoni-propositi.jpg" />
+
+    <link rel="preload" href="/propositi/fonts/google-sans-flex-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/propositi/fonts/google-sans-flex-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/assets/propositi-Bpqp-G-Z.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-Dezn_h7o.js">
+    <link rel="stylesheet" crossorigin href="/assets/propositi-BV0476lK.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="topbar" id="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" aria-label="Buoni propositi">
+          <img class="brand-mark" src="/propositi/logo.svg" alt="" width="34" height="34" />
+          <span class="brand-name">Buoni propositi</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#habits" data-i18n="nav.habits">Habits</a>
+          <a href="#money" data-i18n="nav.money">Money</a>
+          <a href="#devices" data-i18n="nav.devices">Devices</a>
+          <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button
+            class="icon-btn theme-btn"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+            </svg>
+            <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.3M12 19.2v2.3M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" />
+            </svg>
+          </button>
+
+          <div class="lang-pick" id="lang-pick">
+            <button
+              class="lang-btn"
+              id="lang"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label="Language: English"
+            >
+              <span id="lang-code">EN</span>
+              <svg class="ico-caret" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 6 7.5l3-3" />
+              </svg>
+            </button>
+            <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language">
+              <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en">English<b>EN</b></button></li>
+              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="it">Italiano<b>IT</b></button></li>
+              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="de">Deutsch<b>DE</b></button></li>
+              <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="fr">Français<b>FR</b></button></li>
+            </ul>
+          </div>
+
+          <a class="btn btn-cobalt btn-sm nav-open" href="https://buoni-propositi.propositi-cloud.workers.dev/" target="_blank" rel="noopener" data-i18n="nav.open">Open app</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <h1 data-i18n="hero.title">Your habits and your money, kept in one quiet place.</h1>
+            <p class="lead" data-i18n="hero.lead">
+              Tick off daily and weekly habits, track accounts in euros and Swiss francs, split bills with friends and watch investments after costs. Everything stays on your device, and you can turn on encrypted sync if you want it on more than one.
+            </p>
+            <p class="lang-honest" id="lang-honest" data-i18n="hero.italiano">
+              Note: the app interface itself is only in Italian.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-cobalt btn-lg" href="https://buoni-propositi.propositi-cloud.workers.dev/" target="_blank" rel="noopener">
+                <span data-i18n="hero.cta">Open the app</span>
+                <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-tonal btn-lg" href="#habits" data-i18n="hero.try">Try the ring</a>
+            </div>
+            <p class="invite-note" data-i18n="hero.invite">
+              No account needed to start. Sync is off until you turn it on.
+            </p>
+          </div>
+
+          <div class="hero-stage">
+            <div class="hero-cobalt-card">
+              <button
+                class="ring-trigger"
+                id="hero-ring-btn"
+                type="button"
+                aria-label="Fill the Buoni propositi ring"
+              >
+                <svg class="logo-ring" id="hero-ring" viewBox="0 0 512 512" aria-hidden="true">
+                  <g class="ring-tracks">
+                    <path d="M303.1 111.5A152 152 0 0 1 378.9 166.6" />
+                    <path d="M408.0 256.1A152 152 0 0 1 379.0 345.2" />
+                    <path d="M302.8 400.6A152 152 0 0 1 209.2 400.6" />
+                    <path d="M133.0 345.2A152 152 0 0 1 104.0 256.1" />
+                    <path d="M133.1 166.6A152 152 0 0 1 208.9 111.5" />
+                  </g>
+                  <g class="ring-fills">
+                    <path class="arc" data-arc="0" stroke="#FFC629" d="M303.1 111.5A152 152 0 0 1 378.9 166.6" pathLength="1" />
+                    <path class="arc" data-arc="1" stroke="#FF6FAE" d="M408.0 256.1A152 152 0 0 1 379.0 345.2" pathLength="1" />
+                    <path class="arc" data-arc="2" stroke="#FF8A1F" d="M302.8 400.6A152 152 0 0 1 209.2 400.6" pathLength="1" />
+                    <path class="arc" data-arc="3" stroke="#4ADE80" d="M133.0 345.2A152 152 0 0 1 104.0 256.1" pathLength="1" />
+                    <path class="arc" data-arc="4" stroke="#7FD8FF" d="M133.1 166.6A152 152 0 0 1 208.9 111.5" pathLength="1" />
+                  </g>
+                </svg>
+                <span class="ring-caption" id="hero-ring-caption" data-i18n="hero.ringTap">Tap or scroll</span>
+              </button>
+
+              <div class="hero-shortcuts" aria-hidden="true">
+                <span class="tile tile-pink" data-i18n="tile.days">Days</span>
+                <span class="tile tile-blue" data-i18n="tile.week">Week</span>
+                <span class="tile tile-green" data-i18n="tile.money">Money</span>
+                <span class="tile tile-orange" data-i18n="tile.goals">Goals</span>
+              </div>
+            </div>
+
+            <figure class="hero-phone">
+              <img
+                id="hero-phone-img"
+                src="/assets/home-light-BruWg81J.webp"
+                alt="Buoni propositi home screen with the daily progress ring and habit list"
+                width="740"
+                height="1602"
+                fetchpriority="high"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- HABITS + INTERACTIVE RING DEMO -->
+      <section class="section" id="habits">
+        <div class="shell">
+          <div class="section-head">
+            <h2 data-i18n="habits.title">Habits that fill the ring, objectives kept apart.</h2>
+            <p class="section-lead" data-i18n="habits.lead">
+              Daily and weekly habits build streaks and color in a year of dots. One-off objectives sit in their own list, so a big project never breaks a daily streak.
+            </p>
+          </div>
+
+          <div class="habits-grid">
+            <!-- Live interactive demo -->
+            <div class="demo-card" aria-labelledby="demo-habits-title">
+              <div class="demo-head">
+                <div>
+                  <h3 id="demo-habits-title" data-i18n="demo.habitsTitle">Try ticking today</h3>
+                  <p class="demo-sub" data-i18n="demo.habitsSub">Tap any habit below to fill its colored arc.</p>
+                </div>
+                <button class="chip-btn" id="demo-reset" type="button" data-i18n="demo.reset">Reset</button>
+              </div>
+
+              <div class="demo-ring-wrap">
+                <svg class="demo-ring" id="demo-ring" viewBox="0 0 260 260" aria-hidden="true">
+                  <!-- Morphing M3 Expressive inner badge -->
+                  <path id="demo-badge-shape" class="demo-badge-shape" d="" />
+                  <!-- 5 background tracks -->
+                  <g class="demo-tracks">
+                    <path d="M149.4 49.5A83 83 0 0 1 200.8 86.9" />
+                    <path d="M212.8 123.6A83 83 0 0 1 193.1 184.1" />
+                    <path d="M161.9 206.9A83 83 0 0 1 98.1 206.9" />
+                    <path d="M66.9 184.1A83 83 0 0 1 47.2 123.6" />
+                    <path d="M59.2 86.9A83 83 0 0 1 110.6 49.5" />
+                  </g>
+                  <!-- 5 active arcs -->
+                  <g class="demo-arcs">
+                    <path class="demo-arc" data-h="0" stroke="#FFC629" d="M149.4 49.5A83 83 0 0 1 200.8 86.9" pathLength="1" />
+                    <path class="demo-arc" data-h="1" stroke="#FF6FAE" d="M212.8 123.6A83 83 0 0 1 193.1 184.1" pathLength="1" />
+                    <path class="demo-arc" data-h="2" stroke="#FF8A1F" d="M161.9 206.9A83 83 0 0 1 98.1 206.9" pathLength="1" />
+                    <path class="demo-arc" data-h="3" stroke="#4ADE80" d="M66.9 184.1A83 83 0 0 1 47.2 123.6" pathLength="1" />
+                    <path class="demo-arc" data-h="4" stroke="#7FD8FF" d="M59.2 86.9A83 83 0 0 1 110.6 49.5" pathLength="1" />
+                  </g>
+                </svg>
+                <div class="demo-ring-center" aria-live="polite">
+                  <strong class="demo-score" id="demo-score">2<span>/5</span></strong>
+                  <span class="demo-score-label" id="demo-score-label" data-i18n="demo.doneToday">done today</span>
+                </div>
+              </div>
+
+              <ul class="habit-list" id="habit-list">
+                <li>
+                  <button type="button" class="habit-row" data-habit="0" data-color="yellow" aria-pressed="true">
+                    <span class="habit-swatch" aria-hidden="true"></span>
+                    <span class="habit-text">
+                      <b data-i18n="demo.h0">Drink enough water</b>
+                      <small class="habit-streak" data-base="11">12 days in a row</small>
+                    </span>
+                    <span class="habit-box" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14.2 15.8 6.3" /></svg>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="habit-row" data-habit="1" data-color="pink" aria-pressed="true">
+                    <span class="habit-swatch" aria-hidden="true"></span>
+                    <span class="habit-text">
+                      <b data-i18n="demo.h1">Walk for half an hour</b>
+                      <small class="habit-streak" data-base="19">20 days in a row</small>
+                    </span>
+                    <span class="habit-box" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14.2 15.8 6.3" /></svg>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="habit-row" data-habit="2" data-color="orange" aria-pressed="false">
+                    <span class="habit-swatch" aria-hidden="true"></span>
+                    <span class="habit-text">
+                      <b data-i18n="demo.h2">Read 10 pages</b>
+                      <small class="habit-streak" data-base="6">6 days in a row</small>
+                    </span>
+                    <span class="habit-box" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14.2 15.8 6.3" /></svg>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="habit-row" data-habit="3" data-color="green" aria-pressed="false">
+                    <span class="habit-swatch" aria-hidden="true"></span>
+                    <span class="habit-text">
+                      <b data-i18n="demo.h3">Log today's expenses</b>
+                      <small class="habit-streak" data-base="14">14 days in a row</small>
+                    </span>
+                    <span class="habit-box" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14.2 15.8 6.3" /></svg>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="habit-row" data-habit="4" data-color="sky" aria-pressed="false">
+                    <span class="habit-swatch" aria-hidden="true"></span>
+                    <span class="habit-text">
+                      <b data-i18n="demo.h4">Practise the guitar</b>
+                      <small class="habit-streak" data-base="8">8 days in a row</small>
+                    </span>
+                    <span class="habit-box" aria-hidden="true">
+                      <svg viewBox="0 0 20 20"><path d="M4.5 10.5 8.2 14.2 15.8 6.3" /></svg>
+                    </span>
+                  </button>
+                </li>
+              </ul>
+
+              <div class="dots-card">
+                <div class="dots-head">
+                  <b data-i18n="demo.dotsTitle">Year of dots</b>
+                  <span data-i18n="demo.dotsHint">Today's dot fills as you tick</span>
+                </div>
+                <div class="year-dots" id="year-dots" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Right column: Editorial notes + real desktop overview -->
+            <div class="habits-side">
+              <div class="fact-stack">
+                <div class="fact-block">
+                  <span class="shape-tag shape-yellow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1" /></svg>
+                  </span>
+                  <div>
+                    <h3 data-i18n="habits.f1.t">Daily and weekly, never mixed up</h3>
+                    <p data-i18n="habits.f1.b">Some habits belong to every day, others to a weekly target like three sessions or two hours. Each keeps its own rhythm and streak.</p>
+                  </div>
+                </div>
+
+                <div class="fact-block">
+                  <span class="shape-tag shape-pink" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 4v16M5 5h11l-2.2 4.5L16 14H5" /></svg>
+                  </span>
+                  <div>
+                    <h3 data-i18n="habits.f2.t">One-off objectives stay separate</h3>
+                    <p data-i18n="habits.f2.b">Milestones you finish once live in a dedicated Objectives view with optional steps, separate from your daily ring.</p>
+                  </div>
+                </div>
+              </div>
+
+              <figure class="shot-frame shot-desktop">
+                <img
+                  src="/assets/desktop-charts-Cc-rlUsk.webp"
+                  alt="Desktop charts view showing weekly progress, net worth, monthly cash flow, streaks and the year of dots"
+                  width="1200"
+                  height="791"
+                  loading="lazy"
+                />
+                <figcaption data-i18n="habits.caption">Real screen with sample data: weekly progress, streaks and the year of dots.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEY + SHARED EXPENSES LIVE DEMO -->
+      <section class="section" id="money">
+        <div class="shell">
+          <div class="section-head">
+            <h2 data-i18n="money.title">Money in € and CHF, shared bills without math errors.</h2>
+            <p class="section-lead" data-i18n="money.lead">
+              Keep several accounts in euros and Swiss francs converted at the European Central Bank rate, move money between accounts cleanly, and split group expenses so only your part enters your spending.
+            </p>
+          </div>
+
+          <!-- Split bill interactive showcase -->
+          <div class="split-showcase">
+            <div class="split-widget" aria-labelledby="split-title">
+              <div class="split-top">
+                <div>
+                  <h3 id="split-title" data-i18n="split.title">Pay for the table, count only your share</h3>
+                  <p class="demo-sub" data-i18n="split.sub">Example: you pay 30 € for 8 people.</p>
+                </div>
+                <button
+                  type="button"
+                  class="eye-btn"
+                  id="privacy-toggle"
+                  aria-pressed="false"
+                  aria-label="Hide amounts"
+                >
+                  <svg class="ico ico-eye-open" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="ico ico-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3l18 18M10.6 10.7a3 3 0 0 0 4.2 4.2M9.9 5.2A10.7 10.7 0 0 1 12 5.5c6.2 0 10 6.5 10 6.5a17 17 0 0 1-3.2 3.9M6.6 6.7A17 17 0 0 0 2 12s3.8 6.5 10 6.5c1.3 0 2.5-.3 3.6-.7" />
+                  </svg>
+                  <span id="privacy-label" data-i18n="split.hide">Hide amounts</span>
+                </button>
+              </div>
+
+              <div class="split-controls">
+                <div class="control-block">
+                  <label class="control-label" for="split-total" data-i18n="split.paid">You paid</label>
+                  <div class="amount-row">
+                    <input
+                      id="split-total"
+                      type="number"
+                      min="1"
+                      max="9999"
+                      step="1"
+                      value="30"
+                      inputmode="decimal"
+                    />
+                    <span class="unit">€</span>
+                  </div>
+                  <div class="preset-row" role="group" aria-label="Example amounts">
+                    <button type="button" class="preset is-on" data-amount="30">30 €</button>
+                    <button type="button" class="preset" data-amount="48">48 €</button>
+                    <button type="button" class="preset" data-amount="72">72 €</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <span class="control-label" id="people-label" data-i18n="split.people">People, including you</span>
+                  <div class="stepper" role="group" aria-labelledby="people-label">
+                    <button type="button" class="step-btn" id="people-minus" aria-label="One person fewer">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" /></svg>
+                    </button>
+                    <output class="step-val" id="people-count">8</output>
+                    <button type="button" class="step-btn" id="people-plus" aria-label="One person more">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10h10" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="split-results" aria-live="polite">
+                <div class="res-box res-yours">
+                  <span class="res-label" data-i18n="split.yours">Your spending</span>
+                  <strong class="res-num" id="split-yours">3,75 €</strong>
+                  <small data-i18n="split.yoursNote">Only this enters your monthly charts</small>
+                </div>
+                <div class="res-box res-owed">
+                  <span class="res-label" data-i18n="split.owed">Friends owe you</span>
+                  <strong class="res-num" id="split-owed">26,25 €</strong>
+                  <small data-i18n="split.owedNote">Tracked until each person pays back</small>
+                </div>
+              </div>
+            </div>
+
+            <figure class="shot-frame shot-phone-tall">
+              <img
+                src="/assets/split-expense-DBkoS3e9.webp"
+                alt="Expense form dividing 30 euros by 8 people, showing 3.75 euros as your share and 26.25 euros owed by others"
+                width="740"
+                height="1602"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <!-- Switchable real screens for accounts, investments, and privacy mode -->
+          <div class="views-panel">
+            <div class="views-bar">
+              <div class="seg-tabs" role="tablist" aria-label="Money screens" id="money-tabs">
+                <button type="button" role="tab" aria-selected="true" aria-controls="pane-accounts" id="tab-accounts" data-tab="accounts" data-i18n="money.t1">Accounts &amp; CHF</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="pane-invest" id="tab-invest" data-tab="invest" data-i18n="money.t2">Investments</button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="pane-hidden" id="tab-hidden" data-tab="hidden" data-i18n="money.t3">Hidden amounts</button>
+              </div>
+            </div>
+
+            <div class="views-stage">
+              <div class="view-pane is-on" id="pane-accounts" role="tabpanel" aria-labelledby="tab-accounts">
+                <div class="view-copy">
+                  <h3 data-i18n="money.p1.t">Accounts in € and CHF, transfers kept neutral</h3>
+                  <p data-i18n="money.p1.b">
+                    Bank account, cash, prepaid card, savings and Swiss franc accounts side by side. The total converts CHF using the European Central Bank daily rate, and moving money between your own accounts never inflates income or spending.
+                  </p>
+                </div>
+                <figure class="shot-frame shot-desktop">
+                  <img
+                    src="/assets/desktop-money-DLLMGq4p.webp"
+                    alt="Desktop money screen with total in euros, ECB CHF exchange rate, five accounts and recent expenses"
+                    width="1200"
+                    height="791"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+
+              <div class="view-pane" id="pane-invest" role="tabpanel" aria-labelledby="tab-invest" hidden>
+                <div class="view-copy">
+                  <h3 data-i18n="money.p2.t">Investments with commissions, taxes and dividends</h3>
+                  <p data-i18n="money.p2.b">
+                    Record buys, sells, dividends and fees to see your real net result, value against amount spent, and how your portfolio is divided across holdings.
+                  </p>
+                </div>
+                <figure class="shot-frame shot-desktop">
+                  <img
+                    src="/assets/desktop-invest-B4lnL_VM.webp"
+                    alt="Desktop investments chart showing portfolio value against spent amount, allocation ring and net result after commissions and taxes"
+                    width="1200"
+                    height="791"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+
+              <div class="view-pane view-pane-phone" id="pane-hidden" role="tabpanel" aria-labelledby="tab-hidden" hidden>
+                <div class="view-copy">
+                  <h3 data-i18n="money.p3.t">Cover every balance with one tap</h3>
+                  <p data-i18n="money.p3.b">
+                    Checking your budget on a train or showing the app to someone next to you? Tap the eye icon to mask all amounts into dots, just like a banking app, while percentages stay visible.
+                  </p>
+                </div>
+                <figure class="shot-frame shot-phone-compact">
+                  <img
+                    src="/assets/privacy-hidden-DGkxVmRC.webp"
+                    alt="Mobile money screen with all balances masked into dots"
+                    width="740"
+                    height="1602"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEVICES, OFFLINE, LIGHT & DARK -->
+      <section class="section" id="devices">
+        <div class="shell">
+          <div class="devices-band">
+            <div class="devices-copy">
+              <h2 data-i18n="dev.title">Phone and PC. Installs in seconds. Opens offline.</h2>
+              <p class="section-lead" data-i18n="dev.lead">
+                Add it to your phone's home screen or open it in a desktop browser. Everything is saved on the device, so you can tick a habit or log a coffee without signal.
+              </p>
+
+              <ul class="dev-points">
+                <li>
+                  <span class="dot-pill dot-green" aria-hidden="true"></span>
+                  <div>
+                    <b data-i18n="dev.p1.t">Light and dark themes</b>
+                    <span data-i18n="dev.p1.b">Follows your device or switches manually, with selectable accent colors.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot-pill dot-sky" aria-hidden="true"></span>
+                  <div>
+                    <b data-i18n="dev.p2.t">Works offline</b>
+                    <span data-i18n="dev.p2.b">No waiting for a server to open the app or record an entry.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="dot-pill dot-orange" aria-hidden="true"></span>
+                  <div>
+                    <b data-i18n="dev.p3.t">Your data stay exportable</b>
+                    <span data-i18n="dev.p3.b">Download transactions as CSV or a full JSON backup whenever you want.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="theme-switch-bar">
+                <span data-i18n="dev.tryTheme">Preview this page in:</span>
+                <div class="seg-mini" role="group" aria-label="Page theme">
+                  <button type="button" class="seg-mini-btn" data-set-theme="light" aria-pressed="true" data-i18n="dev.light">Light</button>
+                  <button type="button" class="seg-mini-btn" data-set-theme="dark" aria-pressed="false" data-i18n="dev.dark">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="devices-visual">
+              <figure class="shot-frame shot-desktop dev-desktop">
+                <img
+                  src="/assets/desktop-home-B8sQXu6B.webp"
+                  alt="Buoni propositi desktop home screen in light mode"
+                  width="1200"
+                  height="791"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="shot-frame shot-phone-overlay dev-dark-phone">
+                <img
+                  src="/assets/home-dark-CYKfq3iL.webp"
+                  alt="Buoni propositi mobile home screen in dark mode"
+                  width="740"
+                  height="1602"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRIENDS ACCOUNTS, ENCRYPTION & TECH -->
+      <section class="section" id="privacy">
+        <div class="shell">
+          <div class="cobalt-band">
+            <div class="cobalt-top">
+              <div class="cobalt-copy">
+                <h2 data-i18n="priv.title">On your device first. Synced only if you say so.</h2>
+                <p class="cobalt-lead" data-i18n="priv.lead">
+                  The app starts with sync off: your data are saved in the browser you use and are not sent to the server. To see them on phone and PC, turn on sync in the settings with an invitation code, a username and a password. From then on they are encrypted on your device before reaching the server.
+                </p>
+              </div>
+
+              <div class="warn-box" role="note">
+                <strong data-i18n="priv.warnTitle">Good to know</strong>
+                <p data-i18n="priv.warnBody">
+                  With sync off, clearing the browser data deletes everything: download a backup now and then. With sync on, the host cannot read your data and cannot reset your password. If you lose both the password and the recovery code, the online copy cannot be recovered.
+                </p>
+              </div>
+            </div>
+
+            <dl class="tech-strip">
+              <div>
+                <dt data-i18n="tech.ui.k">App</dt>
+                <dd data-i18n="tech.ui.v">Flutter web, installable on iOS, Android and desktop</dd>
+              </div>
+              <div>
+                <dt data-i18n="tech.sync.k">Sync (optional)</dt>
+                <dd data-i18n="tech.sync.v">Small JavaScript layer with offline outbox and conflict replay</dd>
+              </div>
+              <div>
+                <dt data-i18n="tech.back.k">Backend</dt>
+                <dd data-i18n="tech.back.v">Cloudflare Workers and D1, storing encrypted data only</dd>
+              </div>
+              <div>
+                <dt data-i18n="tech.enc.k">Encryption</dt>
+                <dd data-i18n="tech.enc.v">WebCrypto directly in the browser</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA FOR FRIENDS -->
+      <section class="section section-open" id="open">
+        <div class="shell">
+          <div class="open-card">
+            <h2 data-i18n="open.title">Start now, without an account.</h2>
+            <ol class="steps-inline">
+              <li>
+                <span class="step-num">1</span>
+                <span data-i18n="open.s1">Open the app with the button below and choose your habits.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span data-i18n="open.s2">Add it to your phone's home screen to open it in one tap.</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span data-i18n="open.s3">Want it on more devices? Turn on sync in the settings with your invitation code.</span>
+              </li>
+            </ol>
+
+            <div class="cta-row open-ctas">
+              <a class="btn btn-cobalt btn-lg" href="https://buoni-propositi.propositi-cloud.workers.dev/" target="_blank" rel="noopener">
+                <span data-i18n="open.cta">Open Buoni propositi</span>
+                <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-tonal btn-lg" href="/projects/buoni-propositi/" data-i18n="open.details">Project details</a>
+            </div>
+
+            <p class="open-lang-note" id="open-lang-note" data-i18n="open.italiano">
+              Reminder: the app itself is in Italian only.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div class="footer-left">
+          <img src="/propositi/logo.svg" alt="" width="24" height="24" />
+          <span>Buoni propositi</span>
+        </div>
+        <div class="footer-links">
+          <a href="/projects/buoni-propositi/" data-i18n="footer.project">Project page</a>
+          <a href="/" data-i18n="footer.by">Built by Manuel Cattoni</a>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      data-goatcounter="https://manuca.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </body>
+</html>
